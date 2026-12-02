@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Higher-Order Derivatives Practice Questions — AP Calculus AB</title>
+<meta name="description" content="Free Higher-Order Derivatives practice questions for AP Calculus AB with answers checked as you go. Every answer computed and verified with SymPy.">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../../tools/index.html">Interactive Tools</a>
+<a href="../../../books/index.html">Best Books</a>
+<a href="../../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>Higher-Order Derivatives — Practice Questions</h1>
+<p>AP Calculus AB · Unit 3: Differentiation: Composite, Implicit, and Inverse Functions</p>
+<p>Six practice questions. Every answer was computed with SymPy when this page was built —
+check yourself as you go, or reveal the answer. Stuck on the ideas?
+Read the <a href="../higher-order-derivatives-guide/index.html">Higher-Order Derivatives study guide</a>.</p>
+<div class="q" data-template="deriv_second" data-params="{&quot;a&quot;: 5, &quot;x0&quot;: 3}" data-answer="90" data-correct="1">
+<p><strong>Question 1.</strong> <span class="math">If f(x) = 5x^3, find f′′(3).</span></p>
+<fieldset>
+<label><input type="radio" name="q1" value="0"> <span class="math">45</span></label>
+<label><input type="radio" name="q1" value="1"> <span class="math">90</span></label>
+<label><input type="radio" name="q1" value="2"> <span class="math">120</span></label>
+<label><input type="radio" name="q1" value="3"> <span class="math">30</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">90</span><br><small>Computed and verified with SymPy at build time (generator: deriv_second).</small></div>
+</div>
+<div class="q" data-template="deriv_power_eval" data-params="{&quot;n&quot;: 4, &quot;x0&quot;: 2}" data-answer="32" data-correct="0">
+<p><strong>Question 2.</strong> <span class="math">If f(x) = x^4, find f′(2).</span></p>
+<fieldset>
+<label><input type="radio" name="q2" value="0"> <span class="math">32</span></label>
+<label><input type="radio" name="q2" value="1"> <span class="math">16</span></label>
+<label><input type="radio" name="q2" value="2"> <span class="math">36</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">32</span><br><small>Computed and verified with SymPy at build time (generator: deriv_power_eval).</small></div>
+</div>
+<div class="q" data-template="deriv_chain" data-params="{&quot;b&quot;: 5, &quot;k&quot;: 5, &quot;n&quot;: 4}" data-answer="20(5x + 5)^3">
+<p><strong>Question 3.</strong> <span class="math">Find the derivative of f(x) = (5x + 5)^4.</span></p>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">20(5x + 5)^3</span><br><small>Computed and verified with SymPy at build time (generator: deriv_chain).</small></div>
+</div>
+<div class="q" data-template="deriv_second" data-params="{&quot;a&quot;: 1, &quot;x0&quot;: 3}" data-answer="18" data-correct="3">
+<p><strong>Question 4.</strong> <span class="math">If f(x) = 1x^3, find f′′(3).</span></p>
+<fieldset>
+<label><input type="radio" name="q4" value="0"> <span class="math">24</span></label>
+<label><input type="radio" name="q4" value="1"> <span class="math">6</span></label>
+<label><input type="radio" name="q4" value="2"> <span class="math">9</span></label>
+<label><input type="radio" name="q4" value="3"> <span class="math">18</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">18</span><br><small>Computed and verified with SymPy at build time (generator: deriv_second).</small></div>
+</div>
+<div class="q" data-template="deriv_power_eval" data-params="{&quot;n&quot;: 7, &quot;x0&quot;: 2}" data-answer="448" data-correct="1">
+<p><strong>Question 5.</strong> <span class="math">If f(x) = x^7, find f′(2).</span></p>
+<fieldset>
+<label><input type="radio" name="q5" value="0"> <span class="math">224</span></label>
+<label><input type="radio" name="q5" value="1"> <span class="math">448</span></label>
+<label><input type="radio" name="q5" value="2"> <span class="math">128</span></label>
+<label><input type="radio" name="q5" value="3"> <span class="math">455</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">448</span><br><small>Computed and verified with SymPy at build time (generator: deriv_power_eval).</small></div>
+</div>
+<div class="q" data-template="deriv_chain" data-params="{&quot;b&quot;: 1, &quot;k&quot;: 2, &quot;n&quot;: 5}" data-answer="10(2x + 1)^4">
+<p><strong>Question 6.</strong> <span class="math">Find the derivative of f(x) = (2x + 1)^5.</span></p>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">10(2x + 1)^4</span><br><small>Computed and verified with SymPy at build time (generator: deriv_chain).</small></div>
+</div>
+<div class="card"><h2>Keep going</h2>
+<p><a href="../higher-order-derivatives-guide/index.html">Study guide for this topic</a> ·
+<a href="../index.html">All Unit 3 topics</a> ·
+<a href="../../../tools/index.html">Interactive explorers</a></p>
+<p>Ready for a full course or a printed review book? See our
+<a href="../../../books/index.html">recommended AP Calculus books</a> and the
+<a href="../../../graphing-calculator/index.html">graphing calculator guide</a>.</p></div>
+<script src="../../../quiz.js"></script>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../../privacy/index.html">Privacy Policy</a> · <a href="../../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>

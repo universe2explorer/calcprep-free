@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangent Line Explorer — Interactive Derivative Tool</title>
+<meta name="description" content="Interactive tangent-line explorer: slide the point of tangency and see the derivative as slope. Free AP Calculus tool.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../tools/index.html">Interactive Tools</a>
+<a href="../../books/index.html">Best Books</a>
+<a href="../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>Tangent Line Explorer</h1>
+<p>The derivative at a point is the slope of the tangent line there. Slide the point and watch the slope change.</p>
+<p><label>Function:
+<select id="fn" onchange="draw()">
+<option value="sq">x^2</option><option value="cube">x^3/3</option>
+<option value="sin">sin(x)</option><option value="exp">e^x/3</option>
+</select></label></p>
+<p><label>Point of tangency x: <input type="range" id="x0" min="-3" max="3" step="0.1" value="1" oninput="draw()"></label></p>
+<p><canvas id="cv" width="640" height="360"></canvas></p>
+<div class="card" id="out"></div>
+<script>
+var F = {
+  sq:  {f: function(z){ return z*z; }, d: function(z){ return 2*z; }, label: 'x^2'},
+  cube:{f: function(z){ return z*z*z/3; }, d: function(z){ return z*z; }, label: 'x^3/3'},
+  sin: {f: function(z){ return Math.sin(z); }, d: function(z){ return Math.cos(z); }, label: 'sin(x)'},
+  exp: {f: function(z){ return Math.exp(z)/3; }, d: function(z){ return Math.exp(z)/3; }, label: 'e^x/3'}
+};
+function draw() {
+  var Fd = F[document.getElementById('fn').value];
+  var x0 = parseFloat(document.getElementById('x0').value);
+  var c = document.getElementById('cv'), ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  var W = c.width, H = c.height, cx = W/2, cy = H/2, sc = 55;
+  ctx.strokeStyle = '#ccc'; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+  ctx.strokeStyle = '#14213d'; ctx.lineWidth = 2; ctx.beginPath();
+  for (var px = 0; px < W; px++) {
+    var xv = (px - cx)/sc, yv = Fd.f(xv);
+    if (Math.abs(yv) > 6) continue;
+    var py = cy - yv*sc;
+    if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  var m = Fd.d(x0), y0 = Fd.f(x0);
+  ctx.strokeStyle = '#e63946'; ctx.beginPath();
+  var xa = x0 - 2.2, xb = x0 + 2.2;
+  ctx.moveTo(cx + xa*sc, cy - (y0 + m*(xa - x0))*sc);
+  ctx.lineTo(cx + xb*sc, cy - (y0 + m*(xb - x0))*sc);
+  ctx.stroke(); ctx.lineWidth = 1;
+  ctx.fillStyle = '#e63946'; ctx.beginPath(); ctx.arc(cx + x0*sc, cy - y0*sc, 5, 0, 7); ctx.fill();
+  document.getElementById('out').innerHTML =
+    'At x = ' + x0.toFixed(2) + ' on f(x) = ' + Fd.label + ': f(x) = ' + y0.toFixed(4) +
+    ', slope f′(x) = <strong>' + m.toFixed(4) + '</strong><br>Tangent line: y = ' +
+    y0.toFixed(3) + ' + ' + m.toFixed(3) + '(x − ' + x0.toFixed(2) + ')';
+}
+</script>
+<script>draw();</script>
+<p>More practice: <a href="../../ap-calculus-ab/index.html">AP Calculus AB topics</a> ·
+<a href="../../ap-calculus-bc/index.html">AP Calculus BC topics</a></p>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../privacy/index.html">Privacy Policy</a> · <a href="../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>

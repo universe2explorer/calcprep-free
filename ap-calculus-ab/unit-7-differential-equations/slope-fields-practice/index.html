@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slope Fields Practice Questions — AP Calculus AB</title>
+<meta name="description" content="Free Slope Fields practice questions for AP Calculus AB with answers checked as you go. Every answer computed and verified with SymPy.">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../../tools/index.html">Interactive Tools</a>
+<a href="../../../books/index.html">Best Books</a>
+<a href="../../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>Slope Fields — Practice Questions</h1>
+<p>AP Calculus AB · Unit 7: Differential Equations</p>
+<p>Six practice questions. Every answer was computed with SymPy when this page was built —
+check yourself as you go, or reveal the answer. Stuck on the ideas?
+Read the <a href="../slope-fields-guide/index.html">Slope Fields study guide</a>.</p>
+<div class="q" data-template="de_slope" data-params="{&quot;x0&quot;: 1, &quot;y0&quot;: 2}" data-answer="-1" data-correct="2">
+<p><strong>Question 1.</strong> <span class="math">For dy/dx = x − y, what is the slope of the slope field at (1, 2)?</span></p>
+<fieldset>
+<label><input type="radio" name="q1" value="0"> <span class="math">0</span></label>
+<label><input type="radio" name="q1" value="1"> <span class="math">3</span></label>
+<label><input type="radio" name="q1" value="2"> <span class="math">-1</span></label>
+<label><input type="radio" name="q1" value="3"> <span class="math">2</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">-1</span><br><small>Computed and verified with SymPy at build time (generator: de_slope).</small></div>
+</div>
+<div class="q" data-template="euler_step" data-params="{&quot;h_den&quot;: 2, &quot;h_num&quot;: 1, &quot;x0&quot;: 0, &quot;y0&quot;: 2}" data-answer="3" data-correct="3">
+<p><strong>Question 2.</strong> <span class="math">Use Euler&#x27;s method with step size 1/2 to approximate y(1/2) for dy/dx = x + y with y(0) = 2 (one step).</span></p>
+<fieldset>
+<label><input type="radio" name="q2" value="0"> <span class="math">2</span></label>
+<label><input type="radio" name="q2" value="1"> <span class="math">7/2</span></label>
+<label><input type="radio" name="q2" value="2"> <span class="math">1</span></label>
+<label><input type="radio" name="q2" value="3"> <span class="math">3</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">3</span><br><small>Computed and verified with SymPy at build time (generator: euler_step).</small></div>
+</div>
+<div class="q" data-template="de_separable" data-params="{&quot;k&quot;: 2}" data-answer="y = Cexp(2x)">
+<p><strong>Question 3.</strong> <span class="math">Find the general solution of dy/dx = 2y.</span></p>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">y = Cexp(2x)</span><br><small>Computed and verified with SymPy at build time (generator: de_separable).</small></div>
+</div>
+<div class="q" data-template="de_slope" data-params="{&quot;x0&quot;: 2, &quot;y0&quot;: 5}" data-answer="-3" data-correct="3">
+<p><strong>Question 4.</strong> <span class="math">For dy/dx = x − y, what is the slope of the slope field at (2, 5)?</span></p>
+<fieldset>
+<label><input type="radio" name="q4" value="0"> <span class="math">10</span></label>
+<label><input type="radio" name="q4" value="1"> <span class="math">0</span></label>
+<label><input type="radio" name="q4" value="2"> <span class="math">7</span></label>
+<label><input type="radio" name="q4" value="3"> <span class="math">-3</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">-3</span><br><small>Computed and verified with SymPy at build time (generator: de_slope).</small></div>
+</div>
+<div class="q" data-template="euler_step" data-params="{&quot;h_den&quot;: 2, &quot;h_num&quot;: 1, &quot;x0&quot;: 0, &quot;y0&quot;: 2}" data-answer="3" data-correct="1">
+<p><strong>Question 5.</strong> <span class="math">Use Euler&#x27;s method with step size 1/2 to approximate y(1/2) for dy/dx = x + y with y(0) = 2 (one step).</span></p>
+<fieldset>
+<label><input type="radio" name="q5" value="0"> <span class="math">7/2</span></label>
+<label><input type="radio" name="q5" value="1"> <span class="math">3</span></label>
+<label><input type="radio" name="q5" value="2"> <span class="math">1</span></label>
+<label><input type="radio" name="q5" value="3"> <span class="math">2</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">3</span><br><small>Computed and verified with SymPy at build time (generator: euler_step).</small></div>
+</div>
+<div class="q" data-template="de_separable" data-params="{&quot;k&quot;: 5}" data-answer="y = Cexp(5x)">
+<p><strong>Question 6.</strong> <span class="math">Find the general solution of dy/dx = 5y.</span></p>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">y = Cexp(5x)</span><br><small>Computed and verified with SymPy at build time (generator: de_separable).</small></div>
+</div>
+<div class="card"><h2>Keep going</h2>
+<p><a href="../slope-fields-guide/index.html">Study guide for this topic</a> ·
+<a href="../index.html">All Unit 7 topics</a> ·
+<a href="../../../tools/index.html">Interactive explorers</a></p>
+<p>Ready for a full course or a printed review book? See our
+<a href="../../../books/index.html">recommended AP Calculus books</a> and the
+<a href="../../../graphing-calculator/index.html">graphing calculator guide</a>.</p></div>
+<script src="../../../quiz.js"></script>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../../privacy/index.html">Privacy Policy</a> · <a href="../../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>

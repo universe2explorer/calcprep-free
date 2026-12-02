@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Add the Sitemap: line once a domain is chosen.

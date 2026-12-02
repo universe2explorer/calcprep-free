@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area Under a Curve Explorer — Riemann Sums</title>
+<meta name="description" content="Interactive Riemann-sum explorer: add rectangles and watch the approximation converge to the exact area under a curve.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../tools/index.html">Interactive Tools</a>
+<a href="../../books/index.html">Best Books</a>
+<a href="../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>Area Under a Curve Explorer</h1>
+<p>A definite integral is a limit of Riemann sums. Add more rectangles and watch the error shrink toward zero.</p>
+<p><label>Function:
+<select id="fn" onchange="draw()">
+<option value="sq">x^2 on [0, 2]</option><option value="lin">x on [0, 2]</option>
+<option value="root">√x on [0, 2]</option>
+</select></label></p>
+<p><label>Rectangles n: <input type="range" id="n" min="1" max="50" step="1" value="4" oninput="draw()"></label></p>
+<p><canvas id="cv" width="640" height="360"></canvas></p>
+<div class="card" id="out"></div>
+<script>
+var F = {
+  sq:  {f: function(z){ return z*z; }, exact: 8/3, label: 'x^2 on [0, 2], exact area 8/3 ≈ 2.6667'},
+  lin: {f: function(z){ return z; }, exact: 2, label: 'x on [0, 2], exact area 2'},
+  root:{f: function(z){ return Math.sqrt(z); }, exact: 4*Math.sqrt(2)/3, label: '√x on [0, 2], exact area ≈ 1.8856'}
+};
+function draw() {
+  var Fd = F[document.getElementById('fn').value];
+  var n = parseInt(document.getElementById('n').value, 10);
+  var c = document.getElementById('cv'), ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  var W = c.width, H = c.height, ox = 50, oy = H - 40, sx = (W - 80)/2, sy = (H - 70)/4.4;
+  ctx.strokeStyle = '#999'; ctx.beginPath(); ctx.moveTo(ox, 10); ctx.lineTo(ox, oy); ctx.lineTo(W - 10, oy); ctx.stroke();
+  var dx = 2/n, sum = 0;
+  ctx.fillStyle = 'rgba(252,163,17,0.45)';
+  for (var i = 0; i < n; i++) {
+    var xv = i*dx, yv = Fd.f(xv); sum += yv*dx;
+    ctx.fillRect(ox + xv*sx, oy - yv*sy, dx*sx - 1, yv*sy);
+  }
+  ctx.strokeStyle = '#14213d'; ctx.lineWidth = 2; ctx.beginPath();
+  for (var px = 0; px <= 2*sx; px++) {
+    var xx = px/sx, yy = Fd.f(xx);
+    if (px === 0) ctx.moveTo(ox + px, oy - yy*sy); else ctx.lineTo(ox + px, oy - yy*sy);
+  }
+  ctx.stroke(); ctx.lineWidth = 1;
+  document.getElementById('out').innerHTML =
+    'Left Riemann sum with n = ' + n + ' rectangles for ' + Fd.label + ':<br>' +
+    'Approximation = <strong>' + sum.toFixed(4) + '</strong> · Exact = ' + Fd.exact.toFixed(4) +
+    ' · Error = ' + Math.abs(Fd.exact - sum).toFixed(4);
+}
+</script>
+<script>draw();</script>
+<p>More practice: <a href="../../ap-calculus-ab/index.html">AP Calculus AB topics</a> ·
+<a href="../../ap-calculus-bc/index.html">AP Calculus BC topics</a></p>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../privacy/index.html">Privacy Policy</a> · <a href="../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limit Explorer — Interactive AP Calculus Tool</title>
+<meta name="description" content="Interactive limit explorer: approach a point from the left and right and watch function values converge. Free AP Calculus tool.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../tools/index.html">Interactive Tools</a>
+<a href="../../books/index.html">Best Books</a>
+<a href="../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>Limit Explorer</h1>
+<p>Pick a function, then shrink the approach distance h. The table shows f(a − h) and f(a + h): if both sides close in on the same number, that number is the limit.</p>
+<p><label>Function:
+<select id="fn" onchange="draw()">
+<option value="hole">(x^2 − 4)/(x − 2) at x = 2</option>
+<option value="sinx">sin(x)/x at x = 0</option>
+<option value="inv">1/x^2 at x = 0</option>
+</select></label></p>
+<p><label>Approach distance h = 10^−<span id="hv"></span>:
+<input type="range" id="h" min="0" max="6" step="1" value="1" oninput="draw()"></label></p>
+<p><canvas id="cv" width="640" height="360"></canvas></p>
+<div class="card" id="out"></div>
+<script>
+var F = {
+  hole: {f: function(z){ return (z*z - 4)/(z - 2); }, a: 2, label: '(x^2 − 4)/(x − 2) at x = 2', lim: '4'},
+  sinx: {f: function(z){ return Math.sin(z)/z; }, a: 0, label: 'sin(x)/x at x = 0', lim: '1'},
+  inv:  {f: function(z){ return 1/(z*z); }, a: 0, label: '1/x^2 at x = 0', lim: '∞ (does not exist)'}
+};
+function draw() {
+  var key = document.getElementById('fn').value;
+  var Fd = F[key];
+  var h = Math.pow(10, -parseFloat(document.getElementById('h').value));
+  var c = document.getElementById('cv'), ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  var W = c.width, H = c.height, cx = W/2, cy = H/2, sc = 55;
+  ctx.strokeStyle = '#ccc'; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+  ctx.strokeStyle = '#14213d'; ctx.lineWidth = 2; ctx.beginPath();
+  var started = false;
+  for (var px = 0; px < W; px++) {
+    var xv = (px - cx)/sc, yv = Fd.f(xv);
+    if (!isFinite(yv) || Math.abs(yv) > 6) { started = false; continue; }
+    var py = cy - yv*sc;
+    if (!started) { ctx.moveTo(px, py); started = true; } else { ctx.lineTo(px, py); }
+  }
+  ctx.stroke(); ctx.lineWidth = 1;
+  var ax = cx + Fd.a*sc;
+  ctx.strokeStyle = '#fca311'; ctx.beginPath(); ctx.moveTo(ax, 0); ctx.lineTo(ax, H); ctx.stroke();
+  document.getElementById('out').innerHTML =
+    'Approaching x = ' + Fd.a + ' with h = ' + h.toExponential(0) + ':<br>' +
+    'f(a − h) = ' + Fd.f(Fd.a - h).toFixed(6) + '<br>f(a + h) = ' + Fd.f(Fd.a + h).toFixed(6) +
+    '<br><strong>Limit: ' + Fd.lim + '</strong>';
+}
+</script>
+<script>draw();</script>
+<p>More practice: <a href="../../ap-calculus-ab/index.html">AP Calculus AB topics</a> ·
+<a href="../../ap-calculus-bc/index.html">AP Calculus BC topics</a></p>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../privacy/index.html">Privacy Policy</a> · <a href="../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>
