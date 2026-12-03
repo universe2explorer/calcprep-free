@@ -729,20 +729,20 @@ launch; they are marked as placeholders in this pilot build.</p>"""
              1, privacy_body)
 
 
+SITE_BASE = "https://universe2explorer.github.io/calcprep-free"
+
+
 def build_sitemap_robots():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<!-- No domain yet: paths are root-relative placeholders. Regenerate after the domain is chosen. -->',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for rel in PAGES:
         path = "/" + rel.replace("index.html", "").rstrip("/")
-        if path == "":
-            path = "/"
-        lines.append(f"<url><loc>{path}</loc></url>")
+        lines.append(f"<url><loc>{SITE_BASE}{path}</loc></url>")
     lines.append("</urlset>")
     with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     with open(os.path.join(DIST, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write("User-agent: *\nAllow: /\n# Add the Sitemap: line once a domain is chosen.\n")
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE_BASE}/sitemap.xml\n")
 
 
 def main():
