@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volumes with Cross Sections Practice Set 2 — AP Calculus AB</title>
+<meta name="description" content="More Volumes with Cross Sections practice for AP Calculus AB: Set 2 with six fresh questions and different numbers from Set 1. Every answer computed and verified with SymPy.">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../../tools/index.html">Interactive Tools</a>
+<a href="../../../books/index.html">Best Books</a>
+<a href="../../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>Volumes with Cross Sections — Practice Questions, Set 2</h1>
+<p>AP Calculus AB · Unit 8: Applications of Integration</p>
+<p>Six more practice questions on this topic, with different numbers from Set 1.
+Every answer was computed with SymPy when this page was built —
+check yourself as you go, or reveal the answer. Stuck on the ideas?
+Read the <a href="../volumes-with-cross-sections-guide/index.html">Volumes with Cross Sections study guide</a>.</p>
+<div class="q" data-template="volume_disk" data-params="{&quot;b&quot;: 2, &quot;k&quot;: 1}" data-answer="8/3π" data-correct="0">
+<p><strong>Question 1.</strong> <span class="math">The region under y = 1x from 0 to 2 is revolved about the x-axis. Find the volume (disk method).</span></p>
+<fieldset>
+<label><input type="radio" name="q1" value="0"> <span class="math">8/3π</span></label>
+<label><input type="radio" name="q1" value="1"> <span class="math">4/3π</span></label>
+<label><input type="radio" name="q1" value="2"> <span class="math">2π</span></label>
+<label><input type="radio" name="q1" value="3"> <span class="math">11/3π</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">8/3π</span><br><small>Computed and verified with SymPy at build time (generator: volume_disk).</small></div>
+</div>
+<div class="q" data-template="area_between" data-params="{&quot;k&quot;: 3}" data-answer="9/2" data-correct="0">
+<p><strong>Question 2.</strong> <span class="math">Find the area between y = 3x and y = x^2 from their first intersection to their second.</span></p>
+<fieldset>
+<label><input type="radio" name="q2" value="0"> <span class="math">9/2</span></label>
+<label><input type="radio" name="q2" value="1"> <span class="math">9</span></label>
+<label><input type="radio" name="q2" value="2"> <span class="math">27/2</span></label>
+<label><input type="radio" name="q2" value="3"> <span class="math">0</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">9/2</span><br><small>Computed and verified with SymPy at build time (generator: area_between).</small></div>
+</div>
+<div class="q" data-template="integral_definite" data-params="{&quot;a&quot;: 1, &quot;b&quot;: 2}" data-answer="2" data-correct="1">
+<p><strong>Question 3.</strong> <span class="math">Evaluate ∫ from 0 to 2 of 1x dx.</span></p>
+<fieldset>
+<label><input type="radio" name="q3" value="0"> <span class="math">3</span></label>
+<label><input type="radio" name="q3" value="1"> <span class="math">2</span></label>
+<label><input type="radio" name="q3" value="2"> <span class="math">4</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">2</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
+</div>
+<div class="q" data-template="volume_disk" data-params="{&quot;b&quot;: 1, &quot;k&quot;: 2}" data-answer="4/3π" data-correct="0">
+<p><strong>Question 4.</strong> <span class="math">The region under y = 2x from 0 to 1 is revolved about the x-axis. Find the volume (disk method).</span></p>
+<fieldset>
+<label><input type="radio" name="q4" value="0"> <span class="math">4/3π</span></label>
+<label><input type="radio" name="q4" value="1"> <span class="math">2/3π</span></label>
+<label><input type="radio" name="q4" value="2"> <span class="math">7/3π</span></label>
+<label><input type="radio" name="q4" value="3"> <span class="math">2π</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">4/3π</span><br><small>Computed and verified with SymPy at build time (generator: volume_disk).</small></div>
+</div>
+<div class="q" data-template="area_between" data-params="{&quot;k&quot;: 1}" data-answer="1/6" data-correct="3">
+<p><strong>Question 5.</strong> <span class="math">Find the area between y = 1x and y = x^2 from their first intersection to their second.</span></p>
+<fieldset>
+<label><input type="radio" name="q5" value="0"> <span class="math">1/2</span></label>
+<label><input type="radio" name="q5" value="1"> <span class="math">1/3</span></label>
+<label><input type="radio" name="q5" value="2"> <span class="math">0</span></label>
+<label><input type="radio" name="q5" value="3"> <span class="math">1/6</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">1/6</span><br><small>Computed and verified with SymPy at build time (generator: area_between).</small></div>
+</div>
+<div class="q" data-template="integral_definite" data-params="{&quot;a&quot;: 1, &quot;b&quot;: 4}" data-answer="8" data-correct="1">
+<p><strong>Question 6.</strong> <span class="math">Evaluate ∫ from 0 to 4 of 1x dx.</span></p>
+<fieldset>
+<label><input type="radio" name="q6" value="0"> <span class="math">9</span></label>
+<label><input type="radio" name="q6" value="1"> <span class="math">8</span></label>
+<label><input type="radio" name="q6" value="2"> <span class="math">16</span></label>
+<label><input type="radio" name="q6" value="3"> <span class="math">4</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">8</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
+</div>
+<div class="card"><h2>Keep going</h2>
+<p><a href="../volumes-with-cross-sections-practice/index.html">Back to Set 1 practice questions</a> ·
+<a href="../volumes-with-cross-sections-guide/index.html">Study guide for this topic</a> ·
+<a href="../index.html">All Unit 8 topics</a> ·
+<a href="../../../tools/index.html">Interactive explorers</a></p>
+<p>Ready for a full course or a printed review book? See our
+<a href="../../../books/index.html">recommended AP Calculus books</a> and the
+<a href="../../../graphing-calculator/index.html">graphing calculator guide</a>.</p></div>
+<script src="../../../quiz.js"></script>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../../privacy/index.html">Privacy Policy</a> · <a href="../../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>

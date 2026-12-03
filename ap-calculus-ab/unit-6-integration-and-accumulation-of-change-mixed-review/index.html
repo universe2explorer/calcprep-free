@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Calculus AB Unit 6: Integration and Accumulation of Change Mixed Review — Practice Questions</title>
+<meta name="description" content="Mixed review for AP Calculus AB Unit 6 (Integration and Accumulation of Change): ten practice questions drawn from every topic in the unit. Answers verified with SymPy.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../tools/index.html">Interactive Tools</a>
+<a href="../../books/index.html">Best Books</a>
+<a href="../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>AP Calculus AB Unit 6: Integration and Accumulation of Change — Mixed Review</h1>
+<p>Ten questions drawn round-robin from every topic in Unit 6. Every answer was computed
+with SymPy when this page was built — check yourself as you go, or reveal the answer.</p>
+<div class="q" data-template="riemann_left" data-params="{&quot;b&quot;: 3, &quot;n&quot;: 4}" data-answer="189/32" data-correct="1">
+<p><strong>Question 1.</strong> <span class="math">Use a left Riemann sum with 4 equal subintervals to approximate ∫ from 0 to 3 of x^2 dx.</span></p>
+<fieldset>
+<label><input type="radio" name="q1" value="0"> <span class="math">213/32</span></label>
+<label><input type="radio" name="q1" value="1"> <span class="math">189/32</span></label>
+<label><input type="radio" name="q1" value="2"> <span class="math">189/64</span></label>
+<label><input type="radio" name="q1" value="3"> <span class="math">9</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">189/32</span><br><small>Computed and verified with SymPy at build time (generator: riemann_left).</small></div>
+</div>
+<div class="q" data-template="ftc_deriv" data-params="{&quot;a&quot;: 0}" data-answer="x^2 + x">
+<p><strong>Question 2.</strong> <span class="math">Let F(x) = ∫ from 0 to x of (t^2 + t) dt. Find F′(x).</span></p>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">x^2 + x</span><br><small>Computed and verified with SymPy at build time (generator: ftc_deriv).</small></div>
+</div>
+<div class="q" data-template="ftc_deriv" data-params="{&quot;a&quot;: 3}" data-answer="x^2 + x">
+<p><strong>Question 3.</strong> <span class="math">Let F(x) = ∫ from 3 to x of (t^2 + t) dt. Find F′(x).</span></p>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">x^2 + x</span><br><small>Computed and verified with SymPy at build time (generator: ftc_deriv).</small></div>
+</div>
+<div class="q" data-template="integral_definite" data-params="{&quot;a&quot;: 5, &quot;b&quot;: 1}" data-answer="5/2" data-correct="2">
+<p><strong>Question 4.</strong> <span class="math">Evaluate ∫ from 0 to 1 of 5x dx.</span></p>
+<fieldset>
+<label><input type="radio" name="q4" value="0"> <span class="math">5</span></label>
+<label><input type="radio" name="q4" value="1"> <span class="math">15/2</span></label>
+<label><input type="radio" name="q4" value="2"> <span class="math">5/2</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">5/2</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
+</div>
+<div class="q" data-template="integral_power" data-params="{&quot;n&quot;: 5}" data-answer="x^6/6 + C">
+<p><strong>Question 5.</strong> <span class="math">Find ∫ x^5 dx.</span></p>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">x^6/6 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_power).</small></div>
+</div>
+<div class="q" data-template="integral_power" data-params="{&quot;n&quot;: 3}" data-answer="x^4/4 + C">
+<p><strong>Question 6.</strong> <span class="math">Find ∫ x^3 dx.</span></p>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">x^4/4 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_power).</small></div>
+</div>
+<div class="q" data-template="integral_definite" data-params="{&quot;a&quot;: 5, &quot;b&quot;: 4}" data-answer="40" data-correct="3">
+<p><strong>Question 7.</strong> <span class="math">Evaluate ∫ from 0 to 4 of 5x dx.</span></p>
+<fieldset>
+<label><input type="radio" name="q7" value="0"> <span class="math">45</span></label>
+<label><input type="radio" name="q7" value="1"> <span class="math">80</span></label>
+<label><input type="radio" name="q7" value="2"> <span class="math">20</span></label>
+<label><input type="radio" name="q7" value="3"> <span class="math">40</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">40</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
+</div>
+<div class="q" data-template="integral_definite" data-params="{&quot;a&quot;: 4, &quot;b&quot;: 5}" data-answer="50" data-correct="0">
+<p><strong>Question 8.</strong> <span class="math">Evaluate ∫ from 0 to 5 of 4x dx.</span></p>
+<fieldset>
+<label><input type="radio" name="q8" value="0"> <span class="math">50</span></label>
+<label><input type="radio" name="q8" value="1"> <span class="math">20</span></label>
+<label><input type="radio" name="q8" value="2"> <span class="math">100</span></label>
+<label><input type="radio" name="q8" value="3"> <span class="math">54</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">50</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
+</div>
+<div class="q" data-template="integral_definite" data-params="{&quot;a&quot;: 4, &quot;b&quot;: 2}" data-answer="8" data-correct="0">
+<p><strong>Question 9.</strong> <span class="math">Evaluate ∫ from 0 to 2 of 4x dx.</span></p>
+<fieldset>
+<label><input type="radio" name="q9" value="0"> <span class="math">8</span></label>
+<label><input type="radio" name="q9" value="1"> <span class="math">16</span></label>
+<label><input type="radio" name="q9" value="2"> <span class="math">12</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">8</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
+</div>
+<div class="q" data-template="average_value" data-params="{&quot;b&quot;: 5}" data-answer="25/3" data-correct="0">
+<p><strong>Question 10.</strong> <span class="math">Find the average value of f(x) = x^2 on [0, 5].</span></p>
+<fieldset>
+<label><input type="radio" name="q10" value="0"> <span class="math">25/3</span></label>
+<label><input type="radio" name="q10" value="1"> <span class="math">5/3</span></label>
+<label><input type="radio" name="q10" value="2"> <span class="math">25</span></label>
+<label><input type="radio" name="q10" value="3"> <span class="math">0</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">25/3</span><br><small>Computed and verified with SymPy at build time (generator: average_value).</small></div>
+</div>
+<div class="card"><h2>Keep going</h2>
+<p><a href="../unit-6-integration-and-accumulation-of-change/index.html">All Unit 6 topics</a> ·
+<a href="../index.html">All AP Calculus AB units</a> ·
+<a href="../../tools/index.html">Interactive explorers</a></p>
+<p>Review a single topic instead: <a href="../unit-6-integration-and-accumulation-of-change/riemann-sums-and-definite-integrals-practice/index.html">Riemann Sums and Definite Integrals</a> · <a href="../unit-6-integration-and-accumulation-of-change/the-fundamental-theorem-of-calculus-practice/index.html">The Fundamental Theorem of Calculus</a> · <a href="../unit-6-integration-and-accumulation-of-change/accumulation-functions-practice/index.html">Accumulation Functions</a> · <a href="../unit-6-integration-and-accumulation-of-change/properties-of-definite-integrals-practice/index.html">Properties of Definite Integrals</a> · <a href="../unit-6-integration-and-accumulation-of-change/finding-antiderivatives-and-indefinite-integrals-practice/index.html">Finding Antiderivatives and Indefinite Integrals</a> · <a href="../unit-6-integration-and-accumulation-of-change/integration-using-substitution-practice/index.html">Integration Using Substitution</a></p></div>
+<script src="../../quiz.js"></script>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../privacy/index.html">Privacy Policy</a> · <a href="../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>

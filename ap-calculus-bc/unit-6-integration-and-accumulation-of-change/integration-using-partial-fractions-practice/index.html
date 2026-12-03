@@ -25,37 +25,38 @@
 <p>Six practice questions. Every answer was computed with SymPy when this page was built —
 check yourself as you go, or reveal the answer. Stuck on the ideas?
 Read the <a href="../integration-using-partial-fractions-guide/index.html">Integration Using Partial Fractions study guide</a>.</p>
-<div class="q" data-template="integral_parts" data-params="{}" data-answer="(x - 1)exp(x) + C">
-<p><strong>Question 1.</strong> <span class="math">Find ∫ x·e^x dx (use integration by parts).</span></p>
+<div class="q" data-template="integral_parts" data-params="{&quot;k&quot;: 4}" data-answer="(4x - 1)exp(4x)/16 + C">
+<p><strong>Question 1.</strong> <span class="math">Find ∫ x·e^(4x) dx (use integration by parts).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">(x - 1)exp(x) + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">(4x - 1)exp(4x)/16 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
 </div>
-<div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 2, &quot;k&quot;: 5, &quot;n&quot;: 1}" data-answer="5x^2/2 + 2x + C">
-<p><strong>Question 2.</strong> <span class="math">Find ∫ (5x + 2)^1 dx (use substitution).</span></p>
+<div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 1, &quot;k&quot;: 3, &quot;n&quot;: 1}" data-answer="3x^2/2 + x + C">
+<p><strong>Question 2.</strong> <span class="math">Find ∫ (3x + 1)^1 dx (use substitution).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">5x^2/2 + 2x + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_sub).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">3x^2/2 + x + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_sub).</small></div>
 </div>
-<div class="q" data-template="integral_exp_trig" data-params="{&quot;k&quot;: 3, &quot;kind&quot;: &quot;exp&quot;}" data-answer="exp(3x)/3 + C">
-<p><strong>Question 3.</strong> <span class="math">Find ∫ e^(3x) dx.</span></p>
+<div class="q" data-template="integral_exp_trig" data-params="{&quot;k&quot;: 4, &quot;kind&quot;: &quot;trig&quot;}" data-answer="-cos(4x)/4 + C">
+<p><strong>Question 3.</strong> <span class="math">Find ∫ sin(4x) dx.</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">exp(3x)/3 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_exp_trig).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">-cos(4x)/4 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_exp_trig).</small></div>
 </div>
-<div class="q" data-template="integral_parts" data-params="{}" data-answer="(x - 1)exp(x) + C">
+<div class="q" data-template="integral_parts" data-params="{&quot;k&quot;: 1}" data-answer="(x - 1)exp(x) + C">
 <p><strong>Question 4.</strong> <span class="math">Find ∫ x·e^x dx (use integration by parts).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
 <div class="answer" style="display:none">Answer: <span class="math">(x - 1)exp(x) + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
 </div>
-<div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 5, &quot;k&quot;: 4, &quot;n&quot;: 1}" data-answer="2x^2 + 5x + C">
-<p><strong>Question 5.</strong> <span class="math">Find ∫ (4x + 5)^1 dx (use substitution).</span></p>
+<div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 4, &quot;k&quot;: 4, &quot;n&quot;: 4}" data-answer="256x^5/5 + 256x^4 + 512x^3 + 512x^2 + 256x + C">
+<p><strong>Question 5.</strong> <span class="math">Find ∫ (4x + 4)^4 dx (use substitution).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">2x^2 + 5x + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_sub).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">256x^5/5 + 256x^4 + 512x^3 + 512x^2 + 256x + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_sub).</small></div>
 </div>
-<div class="q" data-template="integral_exp_trig" data-params="{&quot;k&quot;: 6, &quot;kind&quot;: &quot;trig&quot;}" data-answer="-cos(6x)/6 + C">
-<p><strong>Question 6.</strong> <span class="math">Find ∫ sin(6x) dx.</span></p>
+<div class="q" data-template="integral_exp_trig" data-params="{&quot;k&quot;: 7, &quot;kind&quot;: &quot;exp&quot;}" data-answer="exp(7x)/7 + C">
+<p><strong>Question 6.</strong> <span class="math">Find ∫ e^(7x) dx.</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">-cos(6x)/6 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_exp_trig).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">exp(7x)/7 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_exp_trig).</small></div>
 </div>
 <div class="card"><h2>Keep going</h2>
+<p>More practice: <a href="../integration-using-partial-fractions-practice-2/index.html">Set 2 — six more Integration Using Partial Fractions questions</a></p>
 <p><a href="../integration-using-partial-fractions-guide/index.html">Study guide for this topic</a> ·
 <a href="../index.html">All Unit 6 topics</a> ·
 <a href="../../../tools/index.html">Interactive explorers</a></p>

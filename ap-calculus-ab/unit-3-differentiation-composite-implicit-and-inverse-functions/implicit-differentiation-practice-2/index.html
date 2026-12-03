@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implicit Differentiation Practice Set 2 — AP Calculus AB</title>
+<meta name="description" content="More Implicit Differentiation practice for AP Calculus AB: Set 2 with six fresh questions and different numbers from Set 1. Every answer computed and verified with SymPy.">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../../tools/index.html">Interactive Tools</a>
+<a href="../../../books/index.html">Best Books</a>
+<a href="../../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>Implicit Differentiation — Practice Questions, Set 2</h1>
+<p>AP Calculus AB · Unit 3: Differentiation: Composite, Implicit, and Inverse Functions</p>
+<p>Six more practice questions on this topic, with different numbers from Set 1.
+Every answer was computed with SymPy when this page was built —
+check yourself as you go, or reveal the answer. Stuck on the ideas?
+Read the <a href="../implicit-differentiation-guide/index.html">Implicit Differentiation study guide</a>.</p>
+<div class="q" data-template="implicit" data-params="{&quot;x0&quot;: 4, &quot;y0&quot;: -3}" data-answer="4/3" data-correct="1">
+<p><strong>Question 1.</strong> <span class="math">For the circle x^2 + y^2 = 25, find dy/dx at the point (4, -3).</span></p>
+<fieldset>
+<label><input type="radio" name="q1" value="0"> <span class="math">1</span></label>
+<label><input type="radio" name="q1" value="1"> <span class="math">4/3</span></label>
+<label><input type="radio" name="q1" value="2"> <span class="math">3/4</span></label>
+<label><input type="radio" name="q1" value="3"> <span class="math">-4/3</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">4/3</span><br><small>Computed and verified with SymPy at build time (generator: implicit).</small></div>
+</div>
+<div class="q" data-template="deriv_chain" data-params="{&quot;b&quot;: 5, &quot;k&quot;: 4, &quot;n&quot;: 2}" data-answer="32x + 40">
+<p><strong>Question 2.</strong> <span class="math">Find the derivative of f(x) = (4x + 5)^2.</span></p>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">32x + 40</span><br><small>Computed and verified with SymPy at build time (generator: deriv_chain).</small></div>
+</div>
+<div class="q" data-template="deriv_second" data-params="{&quot;a&quot;: 4, &quot;x0&quot;: 2}" data-answer="48" data-correct="1">
+<p><strong>Question 3.</strong> <span class="math">If f(x) = 4x^3, find f′′(2).</span></p>
+<fieldset>
+<label><input type="radio" name="q3" value="0"> <span class="math">72</span></label>
+<label><input type="radio" name="q3" value="1"> <span class="math">48</span></label>
+<label><input type="radio" name="q3" value="2"> <span class="math">24</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">48</span><br><small>Computed and verified with SymPy at build time (generator: deriv_second).</small></div>
+</div>
+<div class="q" data-template="implicit" data-params="{&quot;x0&quot;: 3, &quot;y0&quot;: -4}" data-answer="3/4" data-correct="1">
+<p><strong>Question 4.</strong> <span class="math">For the circle x^2 + y^2 = 25, find dy/dx at the point (3, -4).</span></p>
+<fieldset>
+<label><input type="radio" name="q4" value="0"> <span class="math">-3/4</span></label>
+<label><input type="radio" name="q4" value="1"> <span class="math">3/4</span></label>
+<label><input type="radio" name="q4" value="2"> <span class="math">4/3</span></label>
+<label><input type="radio" name="q4" value="3"> <span class="math">1</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">3/4</span><br><small>Computed and verified with SymPy at build time (generator: implicit).</small></div>
+</div>
+<div class="q" data-template="deriv_chain" data-params="{&quot;b&quot;: 6, &quot;k&quot;: 2, &quot;n&quot;: 4}" data-answer="8(2x + 6)^3">
+<p><strong>Question 5.</strong> <span class="math">Find the derivative of f(x) = (2x + 6)^4.</span></p>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">8(2x + 6)^3</span><br><small>Computed and verified with SymPy at build time (generator: deriv_chain).</small></div>
+</div>
+<div class="q" data-template="deriv_second" data-params="{&quot;a&quot;: 5, &quot;x0&quot;: 3}" data-answer="90" data-correct="1">
+<p><strong>Question 6.</strong> <span class="math">If f(x) = 5x^3, find f′′(3).</span></p>
+<fieldset>
+<label><input type="radio" name="q6" value="0"> <span class="math">30</span></label>
+<label><input type="radio" name="q6" value="1"> <span class="math">90</span></label>
+<label><input type="radio" name="q6" value="2"> <span class="math">45</span></label>
+<label><input type="radio" name="q6" value="3"> <span class="math">120</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">90</span><br><small>Computed and verified with SymPy at build time (generator: deriv_second).</small></div>
+</div>
+<div class="card"><h2>Keep going</h2>
+<p><a href="../implicit-differentiation-practice/index.html">Back to Set 1 practice questions</a> ·
+<a href="../implicit-differentiation-guide/index.html">Study guide for this topic</a> ·
+<a href="../index.html">All Unit 3 topics</a> ·
+<a href="../../../tools/index.html">Interactive explorers</a></p>
+<p>Ready for a full course or a printed review book? See our
+<a href="../../../books/index.html">recommended AP Calculus books</a> and the
+<a href="../../../graphing-calculator/index.html">graphing calculator guide</a>.</p></div>
+<script src="../../../quiz.js"></script>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../../privacy/index.html">Privacy Policy</a> · <a href="../../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>

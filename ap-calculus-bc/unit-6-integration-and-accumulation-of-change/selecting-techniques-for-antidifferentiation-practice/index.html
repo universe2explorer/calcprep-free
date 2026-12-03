@@ -25,37 +25,38 @@
 <p>Six practice questions. Every answer was computed with SymPy when this page was built —
 check yourself as you go, or reveal the answer. Stuck on the ideas?
 Read the <a href="../selecting-techniques-for-antidifferentiation-guide/index.html">Selecting Techniques for Antidifferentiation study guide</a>.</p>
-<div class="q" data-template="integral_parts" data-params="{}" data-answer="(x - 1)exp(x) + C">
+<div class="q" data-template="integral_parts" data-params="{&quot;k&quot;: 1}" data-answer="(x - 1)exp(x) + C">
 <p><strong>Question 1.</strong> <span class="math">Find ∫ x·e^x dx (use integration by parts).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
 <div class="answer" style="display:none">Answer: <span class="math">(x - 1)exp(x) + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
 </div>
-<div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 4, &quot;k&quot;: 2, &quot;n&quot;: 2}" data-answer="4x^3/3 + 8x^2 + 16x + C">
-<p><strong>Question 2.</strong> <span class="math">Find ∫ (2x + 4)^2 dx (use substitution).</span></p>
+<div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 2, &quot;k&quot;: 5, &quot;n&quot;: 4}" data-answer="125x^5 + 250x^4 + 200x^3 + 80x^2 + 16x + C">
+<p><strong>Question 2.</strong> <span class="math">Find ∫ (5x + 2)^4 dx (use substitution).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">4x^3/3 + 8x^2 + 16x + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_sub).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">125x^5 + 250x^4 + 200x^3 + 80x^2 + 16x + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_sub).</small></div>
 </div>
-<div class="q" data-template="integral_exp_trig" data-params="{&quot;k&quot;: 8, &quot;kind&quot;: &quot;trig&quot;}" data-answer="-cos(8x)/8 + C">
-<p><strong>Question 3.</strong> <span class="math">Find ∫ sin(8x) dx.</span></p>
+<div class="q" data-template="integral_exp_trig" data-params="{&quot;k&quot;: 9, &quot;kind&quot;: &quot;exp&quot;}" data-answer="exp(9x)/9 + C">
+<p><strong>Question 3.</strong> <span class="math">Find ∫ e^(9x) dx.</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">-cos(8x)/8 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_exp_trig).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">exp(9x)/9 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_exp_trig).</small></div>
 </div>
-<div class="q" data-template="integral_parts" data-params="{}" data-answer="(x - 1)exp(x) + C">
-<p><strong>Question 4.</strong> <span class="math">Find ∫ x·e^x dx (use integration by parts).</span></p>
+<div class="q" data-template="integral_parts" data-params="{&quot;k&quot;: 3}" data-answer="(3x - 1)exp(3x)/9 + C">
+<p><strong>Question 4.</strong> <span class="math">Find ∫ x·e^(3x) dx (use integration by parts).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">(x - 1)exp(x) + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">(3x - 1)exp(3x)/9 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
 </div>
-<div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 3, &quot;k&quot;: 3, &quot;n&quot;: 3}" data-answer="27x^4/4 + 27x^3 + 81x^2/2 + 27x + C">
-<p><strong>Question 5.</strong> <span class="math">Find ∫ (3x + 3)^3 dx (use substitution).</span></p>
+<div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 5, &quot;k&quot;: 4, &quot;n&quot;: 2}" data-answer="16x^3/3 + 20x^2 + 25x + C">
+<p><strong>Question 5.</strong> <span class="math">Find ∫ (4x + 5)^2 dx (use substitution).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">27x^4/4 + 27x^3 + 81x^2/2 + 27x + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_sub).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">16x^3/3 + 20x^2 + 25x + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_sub).</small></div>
 </div>
-<div class="q" data-template="integral_exp_trig" data-params="{&quot;k&quot;: 4, &quot;kind&quot;: &quot;trig&quot;}" data-answer="-cos(4x)/4 + C">
-<p><strong>Question 6.</strong> <span class="math">Find ∫ sin(4x) dx.</span></p>
+<div class="q" data-template="integral_exp_trig" data-params="{&quot;k&quot;: 9, &quot;kind&quot;: &quot;exp&quot;}" data-answer="exp(9x)/9 + C">
+<p><strong>Question 6.</strong> <span class="math">Find ∫ e^(9x) dx.</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">-cos(4x)/4 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_exp_trig).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">exp(9x)/9 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_exp_trig).</small></div>
 </div>
 <div class="card"><h2>Keep going</h2>
+<p>More practice: <a href="../selecting-techniques-for-antidifferentiation-practice-2/index.html">Set 2 — six more Selecting Techniques for Antidifferentiation questions</a></p>
 <p><a href="../selecting-techniques-for-antidifferentiation-guide/index.html">Study guide for this topic</a> ·
 <a href="../index.html">All Unit 6 topics</a> ·
 <a href="../../../tools/index.html">Interactive explorers</a></p>

@@ -25,37 +25,38 @@
 <p>Six practice questions. Every answer was computed with SymPy when this page was built —
 check yourself as you go, or reveal the answer. Stuck on the ideas?
 Read the <a href="../integration-by-parts-guide/index.html">Integration by Parts study guide</a>.</p>
-<div class="q" data-template="integral_parts" data-params="{}" data-answer="(x - 1)exp(x) + C">
-<p><strong>Question 1.</strong> <span class="math">Find ∫ x·e^x dx (use integration by parts).</span></p>
+<div class="q" data-template="integral_parts" data-params="{&quot;k&quot;: 2}" data-answer="(2x - 1)exp(2x)/4 + C">
+<p><strong>Question 1.</strong> <span class="math">Find ∫ x·e^(2x) dx (use integration by parts).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">(x - 1)exp(x) + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">(2x - 1)exp(2x)/4 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
 </div>
-<div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 6, &quot;k&quot;: 3, &quot;n&quot;: 1}" data-answer="3x^2/2 + 6x + C">
-<p><strong>Question 2.</strong> <span class="math">Find ∫ (3x + 6)^1 dx (use substitution).</span></p>
+<div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 3, &quot;k&quot;: 2, &quot;n&quot;: 3}" data-answer="2x^4 + 12x^3 + 27x^2 + 27x + C">
+<p><strong>Question 2.</strong> <span class="math">Find ∫ (2x + 3)^3 dx (use substitution).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">3x^2/2 + 6x + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_sub).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">2x^4 + 12x^3 + 27x^2 + 27x + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_sub).</small></div>
 </div>
-<div class="q" data-template="integral_exp_trig" data-params="{&quot;k&quot;: 6, &quot;kind&quot;: &quot;trig&quot;}" data-answer="-cos(6x)/6 + C">
-<p><strong>Question 3.</strong> <span class="math">Find ∫ sin(6x) dx.</span></p>
+<div class="q" data-template="integral_exp_trig" data-params="{&quot;k&quot;: 7, &quot;kind&quot;: &quot;trig&quot;}" data-answer="-cos(7x)/7 + C">
+<p><strong>Question 3.</strong> <span class="math">Find ∫ sin(7x) dx.</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">-cos(6x)/6 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_exp_trig).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">-cos(7x)/7 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_exp_trig).</small></div>
 </div>
-<div class="q" data-template="integral_parts" data-params="{}" data-answer="(x - 1)exp(x) + C">
+<div class="q" data-template="integral_parts" data-params="{&quot;k&quot;: 1}" data-answer="(x - 1)exp(x) + C">
 <p><strong>Question 4.</strong> <span class="math">Find ∫ x·e^x dx (use integration by parts).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
 <div class="answer" style="display:none">Answer: <span class="math">(x - 1)exp(x) + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
 </div>
-<div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 3, &quot;k&quot;: 4, &quot;n&quot;: 1}" data-answer="2x^2 + 3x + C">
-<p><strong>Question 5.</strong> <span class="math">Find ∫ (4x + 3)^1 dx (use substitution).</span></p>
+<div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 6, &quot;k&quot;: 5, &quot;n&quot;: 4}" data-answer="125x^5 + 750x^4 + 1800x^3 + 2160x^2 + 1296x + C">
+<p><strong>Question 5.</strong> <span class="math">Find ∫ (5x + 6)^4 dx (use substitution).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">2x^2 + 3x + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_sub).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">125x^5 + 750x^4 + 1800x^3 + 2160x^2 + 1296x + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_sub).</small></div>
 </div>
-<div class="q" data-template="integral_exp_trig" data-params="{&quot;k&quot;: 8, &quot;kind&quot;: &quot;trig&quot;}" data-answer="-cos(8x)/8 + C">
-<p><strong>Question 6.</strong> <span class="math">Find ∫ sin(8x) dx.</span></p>
+<div class="q" data-template="integral_exp_trig" data-params="{&quot;k&quot;: 3, &quot;kind&quot;: &quot;trig&quot;}" data-answer="-cos(3x)/3 + C">
+<p><strong>Question 6.</strong> <span class="math">Find ∫ sin(3x) dx.</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">-cos(8x)/8 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_exp_trig).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">-cos(3x)/3 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_exp_trig).</small></div>
 </div>
 <div class="card"><h2>Keep going</h2>
+<p>More practice: <a href="../integration-by-parts-practice-2/index.html">Set 2 — six more Integration by Parts questions</a></p>
 <p><a href="../integration-by-parts-guide/index.html">Study guide for this topic</a> ·
 <a href="../index.html">All Unit 6 topics</a> ·
 <a href="../../../tools/index.html">Interactive explorers</a></p>

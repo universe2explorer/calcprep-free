@@ -583,6 +583,26 @@ with SymPy at build time. No signup, no paywall.</p>
         build_unit(exam_slug, exam_name, ui, unit_name, topics)
 
 
+def draw_set(rng, templates, count, avoid=()):
+    """Draw `count` questions cycling through `templates`, redrawing when a
+    (template, params) pair is already in `avoid` or was drawn earlier in this
+    set — so a second set differs from the first wherever the generator's
+    parameter space allows it. Every answer is still sympy-computed by
+    generators.make_question; nothing is hand-typed."""
+    seen = set(avoid)
+    out = []
+    for i in range(count):
+        tpl = templates[i % len(templates)]
+        q = generators.make_question(tpl, rng)
+        tries = 0
+        while (q["template"], json.dumps(q["params"], sort_keys=True)) in seen and tries < 12:
+            q = generators.make_question(tpl, rng)
+            tries += 1
+        seen.add((q["template"], json.dumps(q["params"], sort_keys=True)))
+        out.append(q)
+    return out
+
+
 def build_unit(exam_slug, exam_name, ui, unit_name, topics):
     unit_slug = f"unit-{ui}-{slugify(unit_name)}"
     rows = []
@@ -591,10 +611,14 @@ def build_unit(exam_slug, exam_name, ui, unit_name, topics):
         badge = ' <span class="badge">BC only</span>' if is_bc_only(exam_slug, ui, topic) else ""
         rows.append(f'<div class="card"><h3>{html.escape(topic)}{badge}</h3>'
                     f'<p><a href="{ts}-practice/index.html">Practice questions</a> · '
+                    f'<a href="{ts}-practice-2/index.html">Practice Set 2</a> · '
                     f'<a href="{ts}-guide/index.html">Study guide</a></p></div>')
     body = f"""<h1>{exam_name} Unit {ui}: {html.escape(unit_name)}</h1>
 <p>{UNIT_BLURBS[ui]}</p>
 {''.join(rows)}
+<div class="card"><h3>Unit {ui} Mixed Review</h3>
+<p>Ten questions drawn from every topic in this unit — the closest thing to exam conditions.
+<a href="../{unit_slug}-mixed-review/index.html">Start the Unit {ui} mixed review</a></p></div>
 <p><a href="../index.html">← All {exam_name} units</a></p>"""
     add_page(f"{exam_slug}/{unit_slug}/index.html",
              f"{exam_name} Unit {ui}: {unit_name} — Practice & Study Guides",
@@ -602,6 +626,43 @@ def build_unit(exam_slug, exam_name, ui, unit_name, topics):
              2, body)
     for topic in topics:
         build_topic_pages(exam_slug, exam_name, ui, unit_name, unit_slug, topic)
+    build_mixed_review(exam_slug, exam_name, ui, unit_name, unit_slug, topics)
+
+
+def build_mixed_review(exam_slug, exam_name, ui, unit_name, unit_slug, topics):
+    seed = zlib.crc32(f"{exam_slug}/{unit_slug}/mixed-review".encode())
+    rng = random.Random(seed)
+    questions = []
+    seen = set()
+    for i in range(10):
+        topic = topics[i % len(topics)]
+        tpls = templates_for(topic, ui)
+        tpl = tpls[(i // len(topics)) % len(tpls)]
+        q = generators.make_question(tpl, rng)
+        tries = 0
+        while (q["template"], json.dumps(q["params"], sort_keys=True)) in seen and tries < 12:
+            q = generators.make_question(tpl, rng)
+            tries += 1
+        seen.add((q["template"], json.dumps(q["params"], sort_keys=True)))
+        questions.append(q)
+    qhtml = "\n".join(render_question(q, i + 1) for i, q in enumerate(questions))
+    topic_links = " · ".join(
+        f'<a href="../{unit_slug}/{slugify(t)}-practice/index.html">{html.escape(t)}</a>'
+        for t in topics)
+    body = f"""<h1>{exam_name} Unit {ui}: {html.escape(unit_name)} — Mixed Review</h1>
+<p>Ten questions drawn round-robin from every topic in Unit {ui}. Every answer was computed
+with SymPy when this page was built — check yourself as you go, or reveal the answer.</p>
+{qhtml}
+<div class="card"><h2>Keep going</h2>
+<p><a href="../{unit_slug}/index.html">All Unit {ui} topics</a> ·
+<a href="../index.html">All {exam_name} units</a> ·
+<a href="../../tools/index.html">Interactive explorers</a></p>
+<p>Review a single topic instead: {topic_links}</p></div>
+<script src="../../quiz.js"></script>"""
+    add_page(f"{exam_slug}/{unit_slug}-mixed-review/index.html",
+             f"{exam_name} Unit {ui}: {unit_name} Mixed Review — Practice Questions",
+             f"Mixed review for {exam_name} Unit {ui} ({unit_name}): ten practice questions drawn from every topic in the unit. Answers verified with SymPy.",
+             2, body)
 
 
 def build_topic_pages(exam_slug, exam_name, ui, unit_name, unit_slug, topic):
@@ -622,6 +683,7 @@ check yourself as you go, or reveal the answer. Stuck on the ideas?
 Read the <a href="../{ts}-guide/index.html">{html.escape(topic)} study guide</a>.</p>
 {qhtml}
 <div class="card"><h2>Keep going</h2>
+<p>More practice: <a href="../{ts}-practice-2/index.html">Set 2 — six more {html.escape(topic)} questions</a></p>
 <p><a href="../{ts}-guide/index.html">Study guide for this topic</a> ·
 <a href="../index.html">All Unit {ui} topics</a> ·
 <a href="../../../tools/index.html">Interactive explorers</a></p>
@@ -633,6 +695,33 @@ Read the <a href="../{ts}-guide/index.html">{html.escape(topic)} study guide</a>
              f"{topic} Practice Questions — {exam_name}",
              f"Free {topic} practice questions for {exam_name} with answers checked as you go. Every answer computed and verified with SymPy.",
              3, body)
+    # practice set 2: same generator templates, different seed stream, and
+    # params de-duplicated against set 1 wherever the parameter space allows
+    seed2 = zlib.crc32(f"{exam_slug}/{ts}/practice-2".encode())
+    rng_set2 = random.Random(seed2)
+    set1_keys = [(q["template"], json.dumps(q["params"], sort_keys=True)) for q in questions]
+    questions2 = draw_set(rng_set2, templates, 6, avoid=set1_keys)
+    qhtml2 = "\n".join(render_question(q, i + 1) for i, q in enumerate(questions2))
+    body2 = f"""<h1>{html.escape(topic)} — Practice Questions, Set 2</h1>
+<p>{exam_name} · Unit {ui}: {html.escape(unit_name)}{badge}</p>
+<p>Six more practice questions on this topic, with different numbers from Set 1.
+Every answer was computed with SymPy when this page was built —
+check yourself as you go, or reveal the answer. Stuck on the ideas?
+Read the <a href="../{ts}-guide/index.html">{html.escape(topic)} study guide</a>.</p>
+{qhtml2}
+<div class="card"><h2>Keep going</h2>
+<p><a href="../{ts}-practice/index.html">Back to Set 1 practice questions</a> ·
+<a href="../{ts}-guide/index.html">Study guide for this topic</a> ·
+<a href="../index.html">All Unit {ui} topics</a> ·
+<a href="../../../tools/index.html">Interactive explorers</a></p>
+<p>Ready for a full course or a printed review book? See our
+<a href="../../../books/index.html">recommended AP Calculus books</a> and the
+<a href="../../../graphing-calculator/index.html">graphing calculator guide</a>.</p></div>
+<script src="../../../quiz.js"></script>"""
+    add_page(f"{exam_slug}/{unit_slug}/{ts}-practice-2/index.html",
+             f"{topic} Practice Set 2 — {exam_name}",
+             f"More {topic} practice for {exam_name}: Set 2 with six fresh questions and different numbers from Set 1. Every answer computed and verified with SymPy.",
+             3, body2)
     # study guide: worked example from the same generator family
     rng2 = random.Random(seed + 999)
     example = generators.make_question(templates[0], rng2)
@@ -661,6 +750,7 @@ free-response questions.</p>
 <li>Forgetting to justify: on the free-response section, an answer without reasoning earns little credit.</li>
 </ul>
 <p><a href="../{ts}-practice/index.html">Now try the {html.escape(topic)} practice questions →</a></p>
+<p>More practice: <a href="../{ts}-practice-2/index.html">Set 2 — six more {html.escape(topic)} questions with fresh numbers</a></p>
 <p><a href="../index.html">← All Unit {ui} topics</a></p>"""
     add_page(f"{exam_slug}/{unit_slug}/{ts}-guide/index.html",
              f"{topic} Study Guide — {exam_name}",

@@ -295,8 +295,10 @@ def g_integral_sub(p, rng):
 
 
 def g_integral_parts(p, rng):
-    ans = sp.integrate(x * sp.exp(x), x)
-    return ("Find ∫ x·e^x dx (use integration by parts).",
+    k = p["k"]
+    ans = sp.integrate(x * sp.exp(k * x), x)
+    exp_str = "e^x" if k == 1 else f"e^({k}x)"
+    return (f"Find ∫ x·{exp_str} dx (use integration by parts).",
             fmt(ans) + " + C", None, None)
 
 
@@ -456,8 +458,8 @@ GENERATORS = {
     "integral_definite": (g_integral_definite, lambda r: {"a": r.randint(1, 6), "b": r.randint(1, 5)}),
     "integral_exp_trig": (g_integral_exp_trig, lambda r: {"k": r.randint(2, 9), "kind": r.choice(["exp", "trig"])}),
     "integral_sub": (g_integral_sub, lambda r: {"k": r.randint(2, 5), "b": r.randint(1, 6), "n": r.randint(1, 4)}),
-    "integral_parts": (g_integral_parts, lambda r: {}),
-    "improper": (g_improper, lambda r: {"k": r.randint(2, 4)}),
+    "integral_parts": (g_integral_parts, lambda r: {"k": r.randint(1, 4)}),
+    "improper": (g_improper, lambda r: {"k": r.randint(2, 6)}),
     "riemann_left": (g_riemann_left, lambda r: {"b": r.choice([2, 3]), "n": r.choice([2, 4])}),
     "ftc_deriv": (g_ftc_deriv, lambda r: {"a": r.randint(0, 3)}),
     "average_value": (g_average_value, lambda r: {"b": r.randint(1, 6)}),
@@ -468,7 +470,8 @@ GENERATORS = {
     "euler_step": (g_euler_step, lambda r: {"x0": 0, "y0": r.randint(1, 3), "h_num": 1, "h_den": r.choice([2, 5, 10])}),
     "parametric_dydx": (g_parametric_dydx, lambda r: {"a": r.randint(1, 4), "t0": r.randint(1, 3)}),
     "polar_area": (g_polar_area, lambda r: {"a": r.randint(2, 6)}),
-    "vector_speed": (g_vector_speed, lambda r: {"a": 3, "b": 4} if r.random() < 0.5 else {"a": 6, "b": 8}),
+    "vector_speed": (g_vector_speed, lambda r: dict(zip(("a", "b"), r.choice(
+        [(3, 4), (6, 8), (5, 12), (8, 15), (9, 12), (12, 16), (7, 24), (20, 21)])))),
     "geometric_series": (g_geometric_series, lambda r: {"a": r.randint(1, 9), "r_num": 1, "r_den": r.randint(2, 4)}),
     "taylor_coeff": (g_taylor_coeff, lambda r: {"k": r.randint(1, 3), "n": r.randint(2, 4)}),
 }
