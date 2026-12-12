@@ -614,6 +614,8 @@ def build_unit(exam_slug, exam_name, ui, unit_name, topics):
                     f'<a href="{ts}-practice-2/index.html">Practice Set 2</a> · '
                     f'<a href="{ts}-practice-3/index.html">Practice Set 3</a> · '
                     f'<a href="{ts}-practice-4/index.html">Practice Set 4</a> · '
+                    f'<a href="{ts}-practice-5/index.html">Practice Set 5</a> · '
+                    f'<a href="{ts}-practice-6/index.html">Practice Set 6</a> · '
                     f'<a href="{ts}-guide/index.html">Study guide</a></p></div>')
     body = f"""<h1>{exam_name} Unit {ui}: {html.escape(unit_name)}</h1>
 <p>{UNIT_BLURBS[ui]}</p>
@@ -678,7 +680,7 @@ def build_topic_pages(exam_slug, exam_name, ui, unit_name, unit_slug, topic):
 
     def more_practice_links(current_set):
         links = []
-        for n in (1, 2, 3, 4):
+        for n in (1, 2, 3, 4, 5, 6):
             if n == current_set:
                 continue
             label = (f"Set 1 — the first six {html.escape(topic)} questions" if n == 1
@@ -686,12 +688,12 @@ def build_topic_pages(exam_slug, exam_name, ui, unit_name, unit_slug, topic):
             links.append(f'<a href="../{set_slug(n)}/index.html">{label}</a>')
         return " · ".join(links)
 
-    # Four practice sets per topic: same generator templates, one seed
-    # stream per set (Set 1 keeps its original seed; Sets 2-4 use
+    # Six practice sets per topic: same generator templates, one seed
+    # stream per set (Set 1 keeps its original seed; Sets 2-6 use
     # practice-N streams), params de-duplicated against every earlier
     # set wherever the parameter space allows.
     prior_keys = []
-    for set_no in (1, 2, 3, 4):
+    for set_no in (1, 2, 3, 4, 5, 6):
         if set_no == 1:
             seed = base_seed
             heading = f"{html.escape(topic)} — Practice Questions"
@@ -704,7 +706,8 @@ def build_topic_pages(exam_slug, exam_name, ui, unit_name, unit_slug, topic):
         else:
             seed = zlib.crc32(f"{exam_slug}/{ts}/practice-{set_no}".encode())
             heading = f"{html.escape(topic)} — Practice Questions, Set {set_no}"
-            earlier = {2: "Set 1", 3: "Sets 1 and 2", 4: "Sets 1–3"}[set_no]
+            earlier = {2: "Set 1", 3: "Sets 1 and 2", 4: "Sets 1–3",
+                       5: "Sets 1–4", 6: "Sets 1–5"}[set_no]
             intro = (f"Six more practice questions on this topic, with different "
                      f"numbers from {earlier}. Every answer was computed with SymPy "
                      f"when this page was built — check yourself as you go, or "
@@ -765,7 +768,9 @@ free-response questions.</p>
 <p><a href="../{ts}-practice/index.html">Now try the {html.escape(topic)} practice questions →</a></p>
 <p>More practice: <a href="../{ts}-practice-2/index.html">Set 2</a> ·
 <a href="../{ts}-practice-3/index.html">Set 3</a> ·
-<a href="../{ts}-practice-4/index.html">Set 4</a> — six more {html.escape(topic)} questions
+<a href="../{ts}-practice-4/index.html">Set 4</a> ·
+<a href="../{ts}-practice-5/index.html">Set 5</a> ·
+<a href="../{ts}-practice-6/index.html">Set 6</a> — six more {html.escape(topic)} questions
 in each, all with fresh numbers</p>
 <p><a href="../index.html">← All Unit {ui} topics</a></p>"""
     add_page(f"{exam_slug}/{unit_slug}/{ts}-guide/index.html",

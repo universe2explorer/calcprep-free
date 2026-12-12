@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using L&#x27;Hôpital&#x27;s Rule Practice Set 5 — AP Calculus AB</title>
+<meta name="description" content="More Using L&#x27;Hôpital&#x27;s Rule practice for AP Calculus AB: Set 5 with six fresh questions and different numbers from Sets 1–4. Every answer computed and verified with SymPy.">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../../tools/index.html">Interactive Tools</a>
+<a href="../../../books/index.html">Best Books</a>
+<a href="../../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>Using L&#x27;Hôpital&#x27;s Rule — Practice Questions, Set 5</h1>
+<p>AP Calculus AB · Unit 4: Contextual Applications of Differentiation</p>
+<p>Six more practice questions on this topic, with different numbers from Sets 1–4. Every answer was computed with SymPy when this page was built — check yourself as you go, or reveal the answer. Stuck on the ideas?
+Read the <a href="../using-lh-pitals-rule-guide/index.html">Using L&#x27;Hôpital&#x27;s Rule study guide</a>.</p>
+<div class="q" data-template="lhopital" data-params="{&quot;k&quot;: 7}" data-answer="49/2" data-correct="3">
+<p><strong>Question 1.</strong> <span class="math">Use L&#x27;Hôpital&#x27;s Rule to evaluate lim (x→0) of (e^(7x) − 1 − 7x) / x^2.</span></p>
+<fieldset>
+<label><input type="radio" name="q1" value="0"> <span class="math">0</span></label>
+<label><input type="radio" name="q1" value="1"> <span class="math">49</span></label>
+<label><input type="radio" name="q1" value="2"> <span class="math">7</span></label>
+<label><input type="radio" name="q1" value="3"> <span class="math">49/2</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">49/2</span><br><small>Computed and verified with SymPy at build time (generator: lhopital).</small></div>
+</div>
+<div class="q" data-template="limit_exp" data-params="{&quot;k&quot;: 9}" data-answer="9" data-correct="3">
+<p><strong>Question 2.</strong> <span class="math">Evaluate lim (x→0) of (e^(9x) − 1) / x.</span></p>
+<fieldset>
+<label><input type="radio" name="q2" value="0"> <span class="math">1</span></label>
+<label><input type="radio" name="q2" value="1"> <span class="math">0</span></label>
+<label><input type="radio" name="q2" value="2"> <span class="math">10</span></label>
+<label><input type="radio" name="q2" value="3"> <span class="math">9</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">9</span><br><small>Computed and verified with SymPy at build time (generator: limit_exp).</small></div>
+</div>
+<div class="q" data-template="limit_cos" data-params="{&quot;k&quot;: 15}" data-answer="225/2" data-correct="1">
+<p><strong>Question 3.</strong> <span class="math">Evaluate lim (x→0) of (1 − cos(15x)) / x^2.</span></p>
+<fieldset>
+<label><input type="radio" name="q3" value="0"> <span class="math">225</span></label>
+<label><input type="radio" name="q3" value="1"> <span class="math">225/2</span></label>
+<label><input type="radio" name="q3" value="2"> <span class="math">15</span></label>
+<label><input type="radio" name="q3" value="3"> <span class="math">15/2</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">225/2</span><br><small>Computed and verified with SymPy at build time (generator: limit_cos).</small></div>
+</div>
+<div class="q" data-template="lhopital" data-params="{&quot;k&quot;: 9}" data-answer="81/2" data-correct="3">
+<p><strong>Question 4.</strong> <span class="math">Use L&#x27;Hôpital&#x27;s Rule to evaluate lim (x→0) of (e^(9x) − 1 − 9x) / x^2.</span></p>
+<fieldset>
+<label><input type="radio" name="q4" value="0"> <span class="math">0</span></label>
+<label><input type="radio" name="q4" value="1"> <span class="math">81</span></label>
+<label><input type="radio" name="q4" value="2"> <span class="math">9</span></label>
+<label><input type="radio" name="q4" value="3"> <span class="math">81/2</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">81/2</span><br><small>Computed and verified with SymPy at build time (generator: lhopital).</small></div>
+</div>
+<div class="q" data-template="limit_exp" data-params="{&quot;k&quot;: 12}" data-answer="12" data-correct="3">
+<p><strong>Question 5.</strong> <span class="math">Evaluate lim (x→0) of (e^(12x) − 1) / x.</span></p>
+<fieldset>
+<label><input type="radio" name="q5" value="0"> <span class="math">13</span></label>
+<label><input type="radio" name="q5" value="1"> <span class="math">0</span></label>
+<label><input type="radio" name="q5" value="2"> <span class="math">1</span></label>
+<label><input type="radio" name="q5" value="3"> <span class="math">12</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">12</span><br><small>Computed and verified with SymPy at build time (generator: limit_exp).</small></div>
+</div>
+<div class="q" data-template="limit_cos" data-params="{&quot;k&quot;: 12}" data-answer="72" data-correct="2">
+<p><strong>Question 6.</strong> <span class="math">Evaluate lim (x→0) of (1 − cos(12x)) / x^2.</span></p>
+<fieldset>
+<label><input type="radio" name="q6" value="0"> <span class="math">144</span></label>
+<label><input type="radio" name="q6" value="1"> <span class="math">6</span></label>
+<label><input type="radio" name="q6" value="2"> <span class="math">72</span></label>
+<label><input type="radio" name="q6" value="3"> <span class="math">12</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">72</span><br><small>Computed and verified with SymPy at build time (generator: limit_cos).</small></div>
+</div>
+<div class="card"><h2>Keep going</h2>
+<p>More practice: <a href="../using-lh-pitals-rule-practice/index.html">Set 1 — the first six Using L&#x27;Hôpital&#x27;s Rule questions</a> · <a href="../using-lh-pitals-rule-practice-2/index.html">Set 2 — six more Using L&#x27;Hôpital&#x27;s Rule questions</a> · <a href="../using-lh-pitals-rule-practice-3/index.html">Set 3 — six more Using L&#x27;Hôpital&#x27;s Rule questions</a> · <a href="../using-lh-pitals-rule-practice-4/index.html">Set 4 — six more Using L&#x27;Hôpital&#x27;s Rule questions</a> · <a href="../using-lh-pitals-rule-practice-6/index.html">Set 6 — six more Using L&#x27;Hôpital&#x27;s Rule questions</a></p>
+<p><a href="../using-lh-pitals-rule-guide/index.html">Study guide for this topic</a> ·
+<a href="../index.html">All Unit 4 topics</a> ·
+<a href="../../../tools/index.html">Interactive explorers</a></p>
+<p>Ready for a full course or a printed review book? See our
+<a href="../../../books/index.html">recommended AP Calculus books</a> and the
+<a href="../../../graphing-calculator/index.html">graphing calculator guide</a>.</p></div>
+<script src="../../../quiz.js"></script>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../../privacy/index.html">Privacy Policy</a> · <a href="../../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>

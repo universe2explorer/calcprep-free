@@ -28,44 +28,44 @@ with SymPy when this page was built — check yourself as you go, or reveal the 
 <button onclick="revealAnswer(this)">Reveal answer</button>
 <div class="answer" style="display:none">Answer: <span class="math">x^5/5 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_power).</small></div>
 </div>
+<div class="q" data-template="integral_parts" data-params="{&quot;k&quot;: 13}" data-answer="(13x - 1)exp(13x)/169 + C">
+<p><strong>Question 2.</strong> <span class="math">Find ∫ x·e^(13x) dx (use integration by parts).</span></p>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">(13x - 1)exp(13x)/169 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
+</div>
 <div class="q" data-template="integral_parts" data-params="{&quot;k&quot;: 5}" data-answer="(5x - 1)exp(5x)/25 + C">
-<p><strong>Question 2.</strong> <span class="math">Find ∫ x·e^(5x) dx (use integration by parts).</span></p>
+<p><strong>Question 3.</strong> <span class="math">Find ∫ x·e^(5x) dx (use integration by parts).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
 <div class="answer" style="display:none">Answer: <span class="math">(5x - 1)exp(5x)/25 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
 </div>
-<div class="q" data-template="integral_parts" data-params="{&quot;k&quot;: 7}" data-answer="(7x - 1)exp(7x)/49 + C">
-<p><strong>Question 3.</strong> <span class="math">Find ∫ x·e^(7x) dx (use integration by parts).</span></p>
-<button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">(7x - 1)exp(7x)/49 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
-</div>
-<div class="q" data-template="improper" data-params="{&quot;k&quot;: 4}" data-answer="1/3" data-correct="0">
-<p><strong>Question 4.</strong> <span class="math">Evaluate the improper integral ∫ from 1 to ∞ of x^(−4) dx.</span></p>
+<div class="q" data-template="improper" data-params="{&quot;k&quot;: 8}" data-answer="1/7" data-correct="0">
+<p><strong>Question 4.</strong> <span class="math">Evaluate the improper integral ∫ from 1 to ∞ of x^(−8) dx.</span></p>
 <fieldset>
-<label><input type="radio" name="q4" value="0"> <span class="math">1/3</span></label>
-<label><input type="radio" name="q4" value="1"> <span class="math">1</span></label>
+<label><input type="radio" name="q4" value="0"> <span class="math">1/7</span></label>
+<label><input type="radio" name="q4" value="1"> <span class="math">1/8</span></label>
 <label><input type="radio" name="q4" value="2"> <span class="math">0</span></label>
-<label><input type="radio" name="q4" value="3"> <span class="math">1/4</span></label>
+<label><input type="radio" name="q4" value="3"> <span class="math">1</span></label>
 </fieldset>
 <button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">1/3</span><br><small>Computed and verified with SymPy at build time (generator: improper).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">1/7</span><br><small>Computed and verified with SymPy at build time (generator: improper).</small></div>
 </div>
 <div class="q" data-template="integral_parts" data-params="{&quot;k&quot;: 2}" data-answer="(2x - 1)exp(2x)/4 + C">
 <p><strong>Question 5.</strong> <span class="math">Find ∫ x·e^(2x) dx (use integration by parts).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
 <div class="answer" style="display:none">Answer: <span class="math">(2x - 1)exp(2x)/4 + C</span><br><small>Computed and verified with SymPy at build time (generator: integral_parts).</small></div>
 </div>
-<div class="q" data-template="riemann_left" data-params="{&quot;b&quot;: 3, &quot;n&quot;: 4}" data-answer="189/32" data-correct="2">
-<p><strong>Question 6.</strong> <span class="math">Use a left Riemann sum with 4 equal subintervals to approximate ∫ from 0 to 3 of x^2 dx.</span></p>
+<div class="q" data-template="riemann_left" data-params="{&quot;b&quot;: 5, &quot;n&quot;: 5}" data-answer="30" data-correct="2">
+<p><strong>Question 6.</strong> <span class="math">Use a left Riemann sum with 5 equal subintervals to approximate ∫ from 0 to 5 of x^2 dx.</span></p>
 <fieldset>
-<label><input type="radio" name="q6" value="0"> <span class="math">189/64</span></label>
-<label><input type="radio" name="q6" value="1"> <span class="math">213/32</span></label>
-<label><input type="radio" name="q6" value="2"> <span class="math">189/32</span></label>
-<label><input type="radio" name="q6" value="3"> <span class="math">9</span></label>
+<label><input type="radio" name="q6" value="0"> <span class="math">15</span></label>
+<label><input type="radio" name="q6" value="1"> <span class="math">31</span></label>
+<label><input type="radio" name="q6" value="2"> <span class="math">30</span></label>
+<label><input type="radio" name="q6" value="3"> <span class="math">125/3</span></label>
 </fieldset>
 <button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">189/32</span><br><small>Computed and verified with SymPy at build time (generator: riemann_left).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">30</span><br><small>Computed and verified with SymPy at build time (generator: riemann_left).</small></div>
 </div>
 <div class="q" data-template="integral_sub" data-params="{&quot;b&quot;: 6, &quot;k&quot;: 4, &quot;n&quot;: 1}" data-answer="2x^2 + 6x + C">
 <p><strong>Question 7.</strong> <span class="math">Find ∫ (4x + 6)^1 dx (use substitution).</span></p>

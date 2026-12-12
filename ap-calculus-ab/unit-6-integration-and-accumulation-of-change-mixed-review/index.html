@@ -23,38 +23,39 @@
 <h1>AP Calculus AB Unit 6: Integration and Accumulation of Change — Mixed Review</h1>
 <p>Ten questions drawn round-robin from every topic in Unit 6. Every answer was computed
 with SymPy when this page was built — check yourself as you go, or reveal the answer.</p>
-<div class="q" data-template="riemann_left" data-params="{&quot;b&quot;: 3, &quot;n&quot;: 4}" data-answer="189/32" data-correct="1">
-<p><strong>Question 1.</strong> <span class="math">Use a left Riemann sum with 4 equal subintervals to approximate ∫ from 0 to 3 of x^2 dx.</span></p>
+<div class="q" data-template="riemann_left" data-params="{&quot;b&quot;: 4, &quot;n&quot;: 8}" data-answer="35/2" data-correct="1">
+<p><strong>Question 1.</strong> <span class="math">Use a left Riemann sum with 8 equal subintervals to approximate ∫ from 0 to 4 of x^2 dx.</span></p>
 <fieldset>
-<label><input type="radio" name="q1" value="0"> <span class="math">213/32</span></label>
-<label><input type="radio" name="q1" value="1"> <span class="math">189/32</span></label>
-<label><input type="radio" name="q1" value="2"> <span class="math">189/64</span></label>
-<label><input type="radio" name="q1" value="3"> <span class="math">9</span></label>
+<label><input type="radio" name="q1" value="0"> <span class="math">18</span></label>
+<label><input type="radio" name="q1" value="1"> <span class="math">35/2</span></label>
+<label><input type="radio" name="q1" value="2"> <span class="math">35/4</span></label>
+<label><input type="radio" name="q1" value="3"> <span class="math">64/3</span></label>
 </fieldset>
 <button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">189/32</span><br><small>Computed and verified with SymPy at build time (generator: riemann_left).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">35/2</span><br><small>Computed and verified with SymPy at build time (generator: riemann_left).</small></div>
 </div>
 <div class="q" data-template="ftc_deriv" data-params="{&quot;a&quot;: 0}" data-answer="x^2 + x">
 <p><strong>Question 2.</strong> <span class="math">Let F(x) = ∫ from 0 to x of (t^2 + t) dt. Find F′(x).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
 <div class="answer" style="display:none">Answer: <span class="math">x^2 + x</span><br><small>Computed and verified with SymPy at build time (generator: ftc_deriv).</small></div>
 </div>
-<div class="q" data-template="ftc_deriv" data-params="{&quot;a&quot;: 7}" data-answer="x^2 + x">
-<p><strong>Question 3.</strong> <span class="math">Let F(x) = ∫ from 7 to x of (t^2 + t) dt. Find F′(x).</span></p>
+<div class="q" data-template="ftc_deriv" data-params="{&quot;a&quot;: 9}" data-answer="x^2 + x">
+<p><strong>Question 3.</strong> <span class="math">Let F(x) = ∫ from 9 to x of (t^2 + t) dt. Find F′(x).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
 <div class="answer" style="display:none">Answer: <span class="math">x^2 + x</span><br><small>Computed and verified with SymPy at build time (generator: ftc_deriv).</small></div>
 </div>
-<div class="q" data-template="integral_definite" data-params="{&quot;a&quot;: 5, &quot;b&quot;: 1}" data-answer="5/2" data-correct="2">
-<p><strong>Question 4.</strong> <span class="math">Evaluate ∫ from 0 to 1 of 5x dx.</span></p>
+<div class="q" data-template="integral_definite" data-params="{&quot;a&quot;: 6, &quot;b&quot;: 4}" data-answer="48" data-correct="3">
+<p><strong>Question 4.</strong> <span class="math">Evaluate ∫ from 0 to 4 of 6x dx.</span></p>
 <fieldset>
-<label><input type="radio" name="q4" value="0"> <span class="math">5</span></label>
-<label><input type="radio" name="q4" value="1"> <span class="math">15/2</span></label>
-<label><input type="radio" name="q4" value="2"> <span class="math">5/2</span></label>
+<label><input type="radio" name="q4" value="0"> <span class="math">24</span></label>
+<label><input type="radio" name="q4" value="1"> <span class="math">96</span></label>
+<label><input type="radio" name="q4" value="2"> <span class="math">54</span></label>
+<label><input type="radio" name="q4" value="3"> <span class="math">48</span></label>
 </fieldset>
 <button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">5/2</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">48</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
 </div>
 <div class="q" data-template="integral_power" data-params="{&quot;n&quot;: 5}" data-answer="x^6/6 + C">
 <p><strong>Question 5.</strong> <span class="math">Find ∫ x^5 dx.</span></p>
@@ -101,17 +102,17 @@ with SymPy when this page was built — check yourself as you go, or reveal the 
 <button onclick="revealAnswer(this)">Reveal answer</button>
 <div class="answer" style="display:none">Answer: <span class="math">8</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
 </div>
-<div class="q" data-template="average_value" data-params="{&quot;b&quot;: 7}" data-answer="49/3" data-correct="1">
-<p><strong>Question 10.</strong> <span class="math">Find the average value of f(x) = x^2 on [0, 7].</span></p>
+<div class="q" data-template="average_value" data-params="{&quot;b&quot;: 10}" data-answer="100/3" data-correct="0">
+<p><strong>Question 10.</strong> <span class="math">Find the average value of f(x) = x^2 on [0, 10].</span></p>
 <fieldset>
-<label><input type="radio" name="q10" value="0"> <span class="math">7/3</span></label>
-<label><input type="radio" name="q10" value="1"> <span class="math">49/3</span></label>
-<label><input type="radio" name="q10" value="2"> <span class="math">49</span></label>
+<label><input type="radio" name="q10" value="0"> <span class="math">100/3</span></label>
+<label><input type="radio" name="q10" value="1"> <span class="math">10/3</span></label>
+<label><input type="radio" name="q10" value="2"> <span class="math">100</span></label>
 <label><input type="radio" name="q10" value="3"> <span class="math">0</span></label>
 </fieldset>
 <button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">49/3</span><br><small>Computed and verified with SymPy at build time (generator: average_value).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">100/3</span><br><small>Computed and verified with SymPy at build time (generator: average_value).</small></div>
 </div>
 <div class="card"><h2>Keep going</h2>
 <p><a href="../unit-6-integration-and-accumulation-of-change/index.html">All Unit 6 topics</a> ·
