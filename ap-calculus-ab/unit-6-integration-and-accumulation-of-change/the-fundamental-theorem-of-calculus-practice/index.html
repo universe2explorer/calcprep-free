@@ -22,69 +22,68 @@
 <main>
 <h1>The Fundamental Theorem of Calculus — Practice Questions</h1>
 <p>AP Calculus AB · Unit 6: Integration and Accumulation of Change</p>
-<p>Six practice questions. Every answer was computed with SymPy when this page was built —
-check yourself as you go, or reveal the answer. Stuck on the ideas?
+<p>Six practice questions. Every answer was computed with SymPy when this page was built — check yourself as you go, or reveal the answer. Stuck on the ideas?
 Read the <a href="../the-fundamental-theorem-of-calculus-guide/index.html">The Fundamental Theorem of Calculus study guide</a>.</p>
-<div class="q" data-template="ftc_deriv" data-params="{&quot;a&quot;: 2}" data-answer="x^2 + x">
-<p><strong>Question 1.</strong> <span class="math">Let F(x) = ∫ from 2 to x of (t^2 + t) dt. Find F′(x).</span></p>
+<div class="q" data-template="ftc_deriv" data-params="{&quot;a&quot;: 8}" data-answer="x^2 + x">
+<p><strong>Question 1.</strong> <span class="math">Let F(x) = ∫ from 8 to x of (t^2 + t) dt. Find F′(x).</span></p>
 <button onclick="revealAnswer(this)">Reveal answer</button>
 <div class="answer" style="display:none">Answer: <span class="math">x^2 + x</span><br><small>Computed and verified with SymPy at build time (generator: ftc_deriv).</small></div>
 </div>
-<div class="q" data-template="integral_definite" data-params="{&quot;a&quot;: 4, &quot;b&quot;: 3}" data-answer="18" data-correct="3">
-<p><strong>Question 2.</strong> <span class="math">Evaluate ∫ from 0 to 3 of 4x dx.</span></p>
+<div class="q" data-template="integral_definite" data-params="{&quot;a&quot;: 3, &quot;b&quot;: 4}" data-answer="24" data-correct="1">
+<p><strong>Question 2.</strong> <span class="math">Evaluate ∫ from 0 to 4 of 3x dx.</span></p>
 <fieldset>
-<label><input type="radio" name="q2" value="0"> <span class="math">22</span></label>
-<label><input type="radio" name="q2" value="1"> <span class="math">12</span></label>
-<label><input type="radio" name="q2" value="2"> <span class="math">36</span></label>
-<label><input type="radio" name="q2" value="3"> <span class="math">18</span></label>
+<label><input type="radio" name="q2" value="0"> <span class="math">12</span></label>
+<label><input type="radio" name="q2" value="1"> <span class="math">24</span></label>
+<label><input type="radio" name="q2" value="2"> <span class="math">27</span></label>
+<label><input type="radio" name="q2" value="3"> <span class="math">48</span></label>
 </fieldset>
 <button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">18</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
-</div>
-<div class="q" data-template="average_value" data-params="{&quot;b&quot;: 2}" data-answer="4/3" data-correct="3">
-<p><strong>Question 3.</strong> <span class="math">Find the average value of f(x) = x^2 on [0, 2].</span></p>
-<fieldset>
-<label><input type="radio" name="q3" value="0"> <span class="math">2/3</span></label>
-<label><input type="radio" name="q3" value="1"> <span class="math">4</span></label>
-<label><input type="radio" name="q3" value="2"> <span class="math">0</span></label>
-<label><input type="radio" name="q3" value="3"> <span class="math">4/3</span></label>
-</fieldset>
-<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
-<button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">4/3</span><br><small>Computed and verified with SymPy at build time (generator: average_value).</small></div>
-</div>
-<div class="q" data-template="ftc_deriv" data-params="{&quot;a&quot;: 1}" data-answer="x^2 + x">
-<p><strong>Question 4.</strong> <span class="math">Let F(x) = ∫ from 1 to x of (t^2 + t) dt. Find F′(x).</span></p>
-<button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">x^2 + x</span><br><small>Computed and verified with SymPy at build time (generator: ftc_deriv).</small></div>
-</div>
-<div class="q" data-template="integral_definite" data-params="{&quot;a&quot;: 6, &quot;b&quot;: 5}" data-answer="75" data-correct="1">
-<p><strong>Question 5.</strong> <span class="math">Evaluate ∫ from 0 to 5 of 6x dx.</span></p>
-<fieldset>
-<label><input type="radio" name="q5" value="0"> <span class="math">30</span></label>
-<label><input type="radio" name="q5" value="1"> <span class="math">75</span></label>
-<label><input type="radio" name="q5" value="2"> <span class="math">150</span></label>
-<label><input type="radio" name="q5" value="3"> <span class="math">81</span></label>
-</fieldset>
-<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
-<button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">75</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">24</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
 </div>
 <div class="q" data-template="average_value" data-params="{&quot;b&quot;: 5}" data-answer="25/3" data-correct="2">
-<p><strong>Question 6.</strong> <span class="math">Find the average value of f(x) = x^2 on [0, 5].</span></p>
+<p><strong>Question 3.</strong> <span class="math">Find the average value of f(x) = x^2 on [0, 5].</span></p>
 <fieldset>
-<label><input type="radio" name="q6" value="0"> <span class="math">0</span></label>
-<label><input type="radio" name="q6" value="1"> <span class="math">5/3</span></label>
-<label><input type="radio" name="q6" value="2"> <span class="math">25/3</span></label>
-<label><input type="radio" name="q6" value="3"> <span class="math">25</span></label>
+<label><input type="radio" name="q3" value="0"> <span class="math">0</span></label>
+<label><input type="radio" name="q3" value="1"> <span class="math">5/3</span></label>
+<label><input type="radio" name="q3" value="2"> <span class="math">25/3</span></label>
+<label><input type="radio" name="q3" value="3"> <span class="math">25</span></label>
 </fieldset>
 <button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
 <button onclick="revealAnswer(this)">Reveal answer</button>
 <div class="answer" style="display:none">Answer: <span class="math">25/3</span><br><small>Computed and verified with SymPy at build time (generator: average_value).</small></div>
 </div>
+<div class="q" data-template="ftc_deriv" data-params="{&quot;a&quot;: 4}" data-answer="x^2 + x">
+<p><strong>Question 4.</strong> <span class="math">Let F(x) = ∫ from 4 to x of (t^2 + t) dt. Find F′(x).</span></p>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">x^2 + x</span><br><small>Computed and verified with SymPy at build time (generator: ftc_deriv).</small></div>
+</div>
+<div class="q" data-template="integral_definite" data-params="{&quot;a&quot;: 2, &quot;b&quot;: 5}" data-answer="25" data-correct="1">
+<p><strong>Question 5.</strong> <span class="math">Evaluate ∫ from 0 to 5 of 2x dx.</span></p>
+<fieldset>
+<label><input type="radio" name="q5" value="0"> <span class="math">10</span></label>
+<label><input type="radio" name="q5" value="1"> <span class="math">25</span></label>
+<label><input type="radio" name="q5" value="2"> <span class="math">50</span></label>
+<label><input type="radio" name="q5" value="3"> <span class="math">27</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">25</span><br><small>Computed and verified with SymPy at build time (generator: integral_definite).</small></div>
+</div>
+<div class="q" data-template="average_value" data-params="{&quot;b&quot;: 9}" data-answer="27" data-correct="2">
+<p><strong>Question 6.</strong> <span class="math">Find the average value of f(x) = x^2 on [0, 9].</span></p>
+<fieldset>
+<label><input type="radio" name="q6" value="0"> <span class="math">0</span></label>
+<label><input type="radio" name="q6" value="1"> <span class="math">3</span></label>
+<label><input type="radio" name="q6" value="2"> <span class="math">27</span></label>
+<label><input type="radio" name="q6" value="3"> <span class="math">81</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">27</span><br><small>Computed and verified with SymPy at build time (generator: average_value).</small></div>
+</div>
 <div class="card"><h2>Keep going</h2>
-<p>More practice: <a href="../the-fundamental-theorem-of-calculus-practice-2/index.html">Set 2 — six more The Fundamental Theorem of Calculus questions</a></p>
+<p>More practice: <a href="../the-fundamental-theorem-of-calculus-practice-2/index.html">Set 2 — six more The Fundamental Theorem of Calculus questions</a> · <a href="../the-fundamental-theorem-of-calculus-practice-3/index.html">Set 3 — six more The Fundamental Theorem of Calculus questions</a> · <a href="../the-fundamental-theorem-of-calculus-practice-4/index.html">Set 4 — six more The Fundamental Theorem of Calculus questions</a></p>
 <p><a href="../the-fundamental-theorem-of-calculus-guide/index.html">Study guide for this topic</a> ·
 <a href="../index.html">All Unit 6 topics</a> ·
 <a href="../../../tools/index.html">Interactive explorers</a></p>

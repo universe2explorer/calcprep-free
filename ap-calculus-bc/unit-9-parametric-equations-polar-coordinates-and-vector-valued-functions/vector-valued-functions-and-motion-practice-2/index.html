@@ -22,84 +22,82 @@
 <main>
 <h1>Vector-Valued Functions and Motion — Practice Questions, Set 2</h1>
 <p>AP Calculus BC · Unit 9: Parametric Equations, Polar Coordinates, and Vector-Valued Functions <span class="badge">BC only</span></p>
-<p>Six more practice questions on this topic, with different numbers from Set 1.
-Every answer was computed with SymPy when this page was built —
-check yourself as you go, or reveal the answer. Stuck on the ideas?
+<p>Six more practice questions on this topic, with different numbers from Set 1. Every answer was computed with SymPy when this page was built — check yourself as you go, or reveal the answer. Stuck on the ideas?
 Read the <a href="../vector-valued-functions-and-motion-guide/index.html">Vector-Valued Functions and Motion study guide</a>.</p>
-<div class="q" data-template="vector_speed" data-params="{&quot;a&quot;: 3, &quot;b&quot;: 4}" data-answer="5" data-correct="3">
-<p><strong>Question 1.</strong> <span class="math">A particle moves with velocity vector ⟨3, 4⟩. Find its speed.</span></p>
+<div class="q" data-template="vector_speed" data-params="{&quot;a&quot;: 12, &quot;b&quot;: 35}" data-answer="37" data-correct="3">
+<p><strong>Question 1.</strong> <span class="math">A particle moves with velocity vector ⟨12, 35⟩. Find its speed.</span></p>
 <fieldset>
-<label><input type="radio" name="q1" value="0"> <span class="math">6</span></label>
-<label><input type="radio" name="q1" value="1"> <span class="math">7</span></label>
-<label><input type="radio" name="q1" value="2"> <span class="math">1</span></label>
-<label><input type="radio" name="q1" value="3"> <span class="math">5</span></label>
+<label><input type="radio" name="q1" value="0"> <span class="math">47</span></label>
+<label><input type="radio" name="q1" value="1"> <span class="math">38</span></label>
+<label><input type="radio" name="q1" value="2"> <span class="math">23</span></label>
+<label><input type="radio" name="q1" value="3"> <span class="math">37</span></label>
 </fieldset>
 <button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">5</span><br><small>Computed and verified with SymPy at build time (generator: vector_speed).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">37</span><br><small>Computed and verified with SymPy at build time (generator: vector_speed).</small></div>
 </div>
-<div class="q" data-template="parametric_dydx" data-params="{&quot;a&quot;: 2, &quot;t0&quot;: 3}" data-answer="27/8" data-correct="3">
-<p><strong>Question 2.</strong> <span class="math">A curve is given by x = t^2 + 2t, y = t^3. Find dy/dx at t = 3.</span></p>
+<div class="q" data-template="parametric_dydx" data-params="{&quot;a&quot;: 4, &quot;t0&quot;: 3}" data-answer="27/10" data-correct="1">
+<p><strong>Question 2.</strong> <span class="math">A curve is given by x = t^2 + 4t, y = t^3. Find dy/dx at t = 3.</span></p>
 <fieldset>
-<label><input type="radio" name="q2" value="0"> <span class="math">9/2</span></label>
-<label><input type="radio" name="q2" value="1"> <span class="math">0</span></label>
+<label><input type="radio" name="q2" value="0"> <span class="math">0</span></label>
+<label><input type="radio" name="q2" value="1"> <span class="math">27/10</span></label>
 <label><input type="radio" name="q2" value="2"> <span class="math">3</span></label>
-<label><input type="radio" name="q2" value="3"> <span class="math">27/8</span></label>
+<label><input type="radio" name="q2" value="3"> <span class="math">9/2</span></label>
 </fieldset>
 <button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
 <button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">27/8</span><br><small>Computed and verified with SymPy at build time (generator: parametric_dydx).</small></div>
+<div class="answer" style="display:none">Answer: <span class="math">27/10</span><br><small>Computed and verified with SymPy at build time (generator: parametric_dydx).</small></div>
 </div>
-<div class="q" data-template="deriv_power_eval" data-params="{&quot;n&quot;: 3, &quot;x0&quot;: 1}" data-answer="3" data-correct="1">
-<p><strong>Question 3.</strong> <span class="math">If f(x) = x^3, find f′(1).</span></p>
+<div class="q" data-template="deriv_power_eval" data-params="{&quot;n&quot;: 7, &quot;x0&quot;: 3}" data-answer="5103" data-correct="3">
+<p><strong>Question 3.</strong> <span class="math">If f(x) = x^7, find f′(3).</span></p>
 <fieldset>
-<label><input type="radio" name="q3" value="0"> <span class="math">6</span></label>
-<label><input type="radio" name="q3" value="1"> <span class="math">3</span></label>
-<label><input type="radio" name="q3" value="2"> <span class="math">1</span></label>
-</fieldset>
-<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
-<button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">3</span><br><small>Computed and verified with SymPy at build time (generator: deriv_power_eval).</small></div>
-</div>
-<div class="q" data-template="vector_speed" data-params="{&quot;a&quot;: 5, &quot;b&quot;: 12}" data-answer="13" data-correct="2">
-<p><strong>Question 4.</strong> <span class="math">A particle moves with velocity vector ⟨5, 12⟩. Find its speed.</span></p>
-<fieldset>
-<label><input type="radio" name="q4" value="0"> <span class="math">14</span></label>
-<label><input type="radio" name="q4" value="1"> <span class="math">17</span></label>
-<label><input type="radio" name="q4" value="2"> <span class="math">13</span></label>
-<label><input type="radio" name="q4" value="3"> <span class="math">7</span></label>
-</fieldset>
-<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
-<button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">13</span><br><small>Computed and verified with SymPy at build time (generator: vector_speed).</small></div>
-</div>
-<div class="q" data-template="parametric_dydx" data-params="{&quot;a&quot;: 3, &quot;t0&quot;: 2}" data-answer="12/7" data-correct="0">
-<p><strong>Question 5.</strong> <span class="math">A curve is given by x = t^2 + 3t, y = t^3. Find dy/dx at t = 2.</span></p>
-<fieldset>
-<label><input type="radio" name="q5" value="0"> <span class="math">12/7</span></label>
-<label><input type="radio" name="q5" value="1"> <span class="math">3</span></label>
-<label><input type="radio" name="q5" value="2"> <span class="math">2</span></label>
-<label><input type="radio" name="q5" value="3"> <span class="math">0</span></label>
-</fieldset>
-<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
-<button onclick="revealAnswer(this)">Reveal answer</button>
-<div class="answer" style="display:none">Answer: <span class="math">12/7</span><br><small>Computed and verified with SymPy at build time (generator: parametric_dydx).</small></div>
-</div>
-<div class="q" data-template="deriv_power_eval" data-params="{&quot;n&quot;: 7, &quot;x0&quot;: 3}" data-answer="5103" data-correct="1">
-<p><strong>Question 6.</strong> <span class="math">If f(x) = x^7, find f′(3).</span></p>
-<fieldset>
-<label><input type="radio" name="q6" value="0"> <span class="math">2187</span></label>
-<label><input type="radio" name="q6" value="1"> <span class="math">5103</span></label>
-<label><input type="radio" name="q6" value="2"> <span class="math">1701</span></label>
-<label><input type="radio" name="q6" value="3"> <span class="math">5110</span></label>
+<label><input type="radio" name="q3" value="0"> <span class="math">1701</span></label>
+<label><input type="radio" name="q3" value="1"> <span class="math">2187</span></label>
+<label><input type="radio" name="q3" value="2"> <span class="math">5110</span></label>
+<label><input type="radio" name="q3" value="3"> <span class="math">5103</span></label>
 </fieldset>
 <button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
 <button onclick="revealAnswer(this)">Reveal answer</button>
 <div class="answer" style="display:none">Answer: <span class="math">5103</span><br><small>Computed and verified with SymPy at build time (generator: deriv_power_eval).</small></div>
 </div>
+<div class="q" data-template="vector_speed" data-params="{&quot;a&quot;: 9, &quot;b&quot;: 12}" data-answer="15" data-correct="2">
+<p><strong>Question 4.</strong> <span class="math">A particle moves with velocity vector ⟨9, 12⟩. Find its speed.</span></p>
+<fieldset>
+<label><input type="radio" name="q4" value="0"> <span class="math">3</span></label>
+<label><input type="radio" name="q4" value="1"> <span class="math">16</span></label>
+<label><input type="radio" name="q4" value="2"> <span class="math">15</span></label>
+<label><input type="radio" name="q4" value="3"> <span class="math">21</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">15</span><br><small>Computed and verified with SymPy at build time (generator: vector_speed).</small></div>
+</div>
+<div class="q" data-template="parametric_dydx" data-params="{&quot;a&quot;: 2, &quot;t0&quot;: 3}" data-answer="27/8" data-correct="1">
+<p><strong>Question 5.</strong> <span class="math">A curve is given by x = t^2 + 2t, y = t^3. Find dy/dx at t = 3.</span></p>
+<fieldset>
+<label><input type="radio" name="q5" value="0"> <span class="math">9/2</span></label>
+<label><input type="radio" name="q5" value="1"> <span class="math">27/8</span></label>
+<label><input type="radio" name="q5" value="2"> <span class="math">3</span></label>
+<label><input type="radio" name="q5" value="3"> <span class="math">0</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">27/8</span><br><small>Computed and verified with SymPy at build time (generator: parametric_dydx).</small></div>
+</div>
+<div class="q" data-template="deriv_power_eval" data-params="{&quot;n&quot;: 6, &quot;x0&quot;: 1}" data-answer="6" data-correct="0">
+<p><strong>Question 6.</strong> <span class="math">If f(x) = x^6, find f′(1).</span></p>
+<fieldset>
+<label><input type="radio" name="q6" value="0"> <span class="math">6</span></label>
+<label><input type="radio" name="q6" value="1"> <span class="math">1</span></label>
+<label><input type="radio" name="q6" value="2"> <span class="math">12</span></label>
+</fieldset>
+<button onclick="checkAnswer(this)">Check answer</button><span class="feedback"></span>
+<button onclick="revealAnswer(this)">Reveal answer</button>
+<div class="answer" style="display:none">Answer: <span class="math">6</span><br><small>Computed and verified with SymPy at build time (generator: deriv_power_eval).</small></div>
+</div>
 <div class="card"><h2>Keep going</h2>
-<p><a href="../vector-valued-functions-and-motion-practice/index.html">Back to Set 1 practice questions</a> ·
-<a href="../vector-valued-functions-and-motion-guide/index.html">Study guide for this topic</a> ·
+<p>More practice: <a href="../vector-valued-functions-and-motion-practice/index.html">Set 1 — the first six Vector-Valued Functions and Motion questions</a> · <a href="../vector-valued-functions-and-motion-practice-3/index.html">Set 3 — six more Vector-Valued Functions and Motion questions</a> · <a href="../vector-valued-functions-and-motion-practice-4/index.html">Set 4 — six more Vector-Valued Functions and Motion questions</a></p>
+<p><a href="../vector-valued-functions-and-motion-guide/index.html">Study guide for this topic</a> ·
 <a href="../index.html">All Unit 9 topics</a> ·
 <a href="../../../tools/index.html">Interactive explorers</a></p>
 <p>Ready for a full course or a printed review book? See our

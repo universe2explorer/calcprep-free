@@ -198,9 +198,9 @@ def g_deriv_second(p, rng):
 def g_implicit(p, rng):
     x0, y0 = p["x0"], p["y0"]
     ans = sp.Rational(-x0, y0)
-    assert x0 * x0 + y0 * y0 == 25
+    r2 = x0 * x0 + y0 * y0
     ch, ci = _mcq(ans, [sp.Rational(x0, y0), sp.Rational(-y0, x0), 1], rng)
-    return (f"For the circle x^2 + y^2 = 25, find dy/dx at the point ({x0}, {y0}).",
+    return (f"For the circle x^2 + y^2 = {r2}, find dy/dx at the point ({x0}, {y0}).",
             fmt(ans), ch, ci)
 
 
@@ -429,51 +429,59 @@ def g_taylor_coeff(p, rng):
 
 
 # ---------------------------------------------------------------- registry
+# Sampler ranges are sized so every template can yield 8+ distinct
+# (template, params) pairs — 2 draws per practice set x 4 sets per topic —
+# with room to spare for the de-dup redraws in build.py's draw_set.
 GENERATORS = {
-    "limit_factor": (g_limit_factor, lambda r: {"a": r.randint(2, 9)}),
-    "limit_sin": (g_limit_sin, lambda r: {"k": r.randint(2, 9)}),
-    "limit_cos": (g_limit_cos, lambda r: {"k": r.randint(2, 5)}),
-    "limit_exp": (g_limit_exp, lambda r: {"k": r.randint(2, 8)}),
-    "limit_sqrt": (g_limit_sqrt, lambda r: {"s": r.randint(2, 6)}),
+    "limit_factor": (g_limit_factor, lambda r: {"a": r.randint(2, 11)}),
+    "limit_sin": (g_limit_sin, lambda r: {"k": r.randint(2, 11)}),
+    "limit_cos": (g_limit_cos, lambda r: {"k": r.randint(2, 10)}),
+    "limit_exp": (g_limit_exp, lambda r: {"k": r.randint(2, 10)}),
+    "limit_sqrt": (g_limit_sqrt, lambda r: {"s": r.randint(2, 10)}),
     "limit_infinity": (g_limit_infinity, lambda r: {"p": r.randint(1, 9), "s": r.randint(1, 9)}),
     "limit_factored": (g_limit_factored, lambda r: {"a": r.randint(3, 8), "b": r.randint(1, 2)}),
-    "continuity_k": (g_continuity_k, lambda r: {"a": r.randint(2, 8)}),
-    "diff_quotient": (g_diff_quotient, lambda r: {"a": r.randint(1, 8)}),
-    "lhopital": (g_lhopital, lambda r: {"k": r.randint(2, 6)}),
+    "continuity_k": (g_continuity_k, lambda r: {"a": r.randint(2, 10)}),
+    "diff_quotient": (g_diff_quotient, lambda r: {"a": r.randint(1, 10)}),
+    "lhopital": (g_lhopital, lambda r: {"k": r.randint(2, 9)}),
     "deriv_power_eval": (g_deriv_power_eval, lambda r: {"n": r.randint(3, 7), "x0": r.randint(1, 3)}),
     "deriv_chain": (g_deriv_chain, lambda r: {"k": r.randint(2, 5), "b": r.randint(1, 6), "n": r.randint(2, 5)}),
-    "deriv_product": (g_deriv_product, lambda r: {"n": r.randint(2, 5)}),
-    "deriv_trig_eval": (g_deriv_trig_eval, lambda r: {"k": r.randint(2, 9)}),
-    "deriv_explog_eval": (g_deriv_explog_eval, lambda r: {"a": r.randint(1, 8)}),
-    "deriv_tangent": (g_deriv_tangent, lambda r: {"a": r.randint(1, 6)}),
+    "deriv_product": (g_deriv_product, lambda r: {"n": r.randint(2, 9)}),
+    "deriv_trig_eval": (g_deriv_trig_eval, lambda r: {"k": r.randint(2, 11)}),
+    "deriv_explog_eval": (g_deriv_explog_eval, lambda r: {"a": r.randint(1, 10)}),
+    "deriv_tangent": (g_deriv_tangent, lambda r: {"a": r.randint(1, 9)}),
     "deriv_second": (g_deriv_second, lambda r: {"a": r.randint(1, 5), "x0": r.randint(1, 3)}),
-    "implicit": (g_implicit, lambda r: {"x0": 3, "y0": r.choice([4, -4])} if r.random() < 0.5 else {"x0": 4, "y0": r.choice([3, -3])}),
-    "inverse_deriv": (g_inverse_deriv, lambda r: {"a": r.randint(1, 6)}),
+    "implicit": (g_implicit, lambda r: dict(zip(("x0", "y0"), r.choice(
+        [(3, 4), (3, -4), (4, 3), (4, -3), (6, 8), (6, -8), (8, 6), (8, -6),
+         (5, 12), (5, -12), (12, 5), (12, -5), (9, 12), (9, -12),
+         (12, 9), (12, -9), (8, 15), (8, -15), (15, 8), (15, -8),
+         (7, 24), (7, -24), (24, 7), (24, -7)])))),
+    "inverse_deriv": (g_inverse_deriv, lambda r: {"a": r.randint(1, 9)}),
     "related_rates": (g_related_rates, lambda r: {"r": r.randint(2, 9), "dr": r.randint(1, 4)}),
     "linearization": (g_linearization, lambda r: {"a": r.randint(2, 6), "d": r.randint(1, 3)}),
-    "mvt_c": (g_mvt_c, lambda r: {"b": r.choice([2, 4, 6, 8])}),
-    "critical_max": (g_critical_max, lambda r: {"a": r.randint(1, 4)}),
-    "optimization": (g_optimization, lambda r: {"per": r.choice([16, 20, 24, 36, 40])}),
-    "integral_power": (g_integral_power, lambda r: {"n": r.randint(1, 8)}),
+    "mvt_c": (g_mvt_c, lambda r: {"b": r.choice([2, 4, 6, 8, 10, 12, 14, 16])}),
+    "critical_max": (g_critical_max, lambda r: {"a": r.randint(1, 8)}),
+    "optimization": (g_optimization, lambda r: {"per": r.choice([12, 16, 20, 24, 28, 32, 36, 40])}),
+    "integral_power": (g_integral_power, lambda r: {"n": r.randint(1, 10)}),
     "integral_definite": (g_integral_definite, lambda r: {"a": r.randint(1, 6), "b": r.randint(1, 5)}),
     "integral_exp_trig": (g_integral_exp_trig, lambda r: {"k": r.randint(2, 9), "kind": r.choice(["exp", "trig"])}),
     "integral_sub": (g_integral_sub, lambda r: {"k": r.randint(2, 5), "b": r.randint(1, 6), "n": r.randint(1, 4)}),
-    "integral_parts": (g_integral_parts, lambda r: {"k": r.randint(1, 4)}),
-    "improper": (g_improper, lambda r: {"k": r.randint(2, 6)}),
-    "riemann_left": (g_riemann_left, lambda r: {"b": r.choice([2, 3]), "n": r.choice([2, 4])}),
-    "ftc_deriv": (g_ftc_deriv, lambda r: {"a": r.randint(0, 3)}),
-    "average_value": (g_average_value, lambda r: {"b": r.randint(1, 6)}),
-    "area_between": (g_area_between, lambda r: {"k": r.randint(1, 4)}),
-    "volume_disk": (g_volume_disk, lambda r: {"k": r.randint(1, 3), "b": r.randint(1, 3)}),
+    "integral_parts": (g_integral_parts, lambda r: {"k": r.randint(1, 8)}),
+    "improper": (g_improper, lambda r: {"k": r.randint(2, 9)}),
+    "riemann_left": (g_riemann_left, lambda r: {"b": r.choice([2, 3, 4]), "n": r.choice([2, 4, 5])}),
+    "ftc_deriv": (g_ftc_deriv, lambda r: {"a": r.randint(0, 8)}),
+    "average_value": (g_average_value, lambda r: {"b": r.randint(1, 9)}),
+    "area_between": (g_area_between, lambda r: {"k": r.randint(1, 8)}),
+    "volume_disk": (g_volume_disk, lambda r: {"k": r.randint(1, 4), "b": r.randint(1, 4)}),
     "de_slope": (g_de_slope, lambda r: {"x0": r.randint(0, 5), "y0": r.randint(0, 5)}),
-    "de_separable": (g_de_separable, lambda r: {"k": r.randint(2, 6)}),
-    "euler_step": (g_euler_step, lambda r: {"x0": 0, "y0": r.randint(1, 3), "h_num": 1, "h_den": r.choice([2, 5, 10])}),
+    "de_separable": (g_de_separable, lambda r: {"k": r.randint(2, 9)}),
+    "euler_step": (g_euler_step, lambda r: {"x0": 0, "y0": r.randint(1, 4), "h_num": 1, "h_den": r.choice([2, 4, 5, 10])}),
     "parametric_dydx": (g_parametric_dydx, lambda r: {"a": r.randint(1, 4), "t0": r.randint(1, 3)}),
-    "polar_area": (g_polar_area, lambda r: {"a": r.randint(2, 6)}),
+    "polar_area": (g_polar_area, lambda r: {"a": r.randint(2, 9)}),
     "vector_speed": (g_vector_speed, lambda r: dict(zip(("a", "b"), r.choice(
-        [(3, 4), (6, 8), (5, 12), (8, 15), (9, 12), (12, 16), (7, 24), (20, 21)])))),
+        [(3, 4), (6, 8), (5, 12), (8, 15), (9, 12), (12, 16), (7, 24), (20, 21),
+         (10, 24), (15, 20), (12, 35), (9, 40)])))),
     "geometric_series": (g_geometric_series, lambda r: {"a": r.randint(1, 9), "r_num": 1, "r_den": r.randint(2, 4)}),
-    "taylor_coeff": (g_taylor_coeff, lambda r: {"k": r.randint(1, 3), "n": r.randint(2, 4)}),
+    "taylor_coeff": (g_taylor_coeff, lambda r: {"k": r.randint(1, 4), "n": r.randint(2, 5)}),
 }
 
 
