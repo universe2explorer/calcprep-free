@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limit Calculator with Steps — Free AP Calculus Tool</title>
+<meta name="description" content="Free limit calculator for polynomials and rational functions with steps. Limit of (x^2-4)/(x-2) as x approaches 2 is 4; limit of sin(x)/x as x approaches 0 is 1.">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the limit of (x^2-4)/(x-2) as x approaches 2?","acceptedAnswer":{"@type":"Answer","text":"4. Factor x^2-4 as (x-2)(x+2), cancel (x-2), then substitute x=2 into x+2."}},{"@type":"Question","name":"What is the limit of sin(x)/x as x approaches 0?","acceptedAnswer":{"@type":"Answer","text":"1, by the squeeze theorem."}},{"@type":"Question","name":"How do I know if a limit exists?","acceptedAnswer":{"@type":"Answer","text":"A two-sided limit exists when the left-hand and right-hand limits are equal."}}]}</script>
+</head>
+<body>
+<header>
+<a class="brand" href="../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../tools/index.html">Interactive Tools</a>
+<a href="../../books/index.html">Best Books</a>
+<a href="../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>Limit Calculator with Steps</h1>
+<p><strong>Direct answer:</strong> the limit of (x^2 − 4)/(x − 2) as x → 2 is 4 (factor and cancel x − 2, then substitute),
+the limit of sin(x)/x as x → 0 is 1, and a polynomial's limit is found by direct substitution.
+This calculator handles polynomials and rational functions: it tries substitution first, then cancels common
+(x − a) factors for removable discontinuities, and reports when a limit does not exist.</p>
+<p><label>f(x) = <input id="fx" value="(x^2-4)/(x-2)" size="26"></label>
+<label>as x → <input id="fa" value="2" size="6"></label>
+<button onclick="runLim()">Find limit</button></p>
+<div class="card" id="out"></div>
+<h2>How limits are found</h2>
+<p>Step 1: substitute. If the value is defined, that is the limit. Step 2: if substitution gives 0/0, factor the
+numerator and denominator and cancel the common factor — the hole is removable and the simplified function gives the limit.
+Step 3: if the denominator is 0 but the numerator is not, the function blows up and the two-sided limit does not exist.</p>
+<script>
+function parsePoly(s){
+  s = s.replace(/\s+/g,'').replace(/−/g,'-').toLowerCase();
+  if(!s) throw new Error('Enter a polynomial first.');
+  if(!/^[0-9x\.\+\-\^]+$/.test(s)) throw new Error('Only polynomials in x are supported here (for example 3x^4 - 2x + 5).');
+  const terms = s.match(/[+-]?[^+-]+/g) || [];
+  const coef = {};
+  for(const t of terms){
+    let m = t.match(/^([+-]?\d*\.?\d*)x(?:\^(\d+))?$/);
+    if(m){ const c = (m[1]===''||m[1]==='+')?1:(m[1]==='-')?-1:parseFloat(m[1]); const pw = m[2]?parseInt(m[2]):1; coef[pw]=(coef[pw]||0)+c; continue; }
+    m = t.match(/^([+-]?\d+\.?\d*)$/);
+    if(m){ coef[0]=(coef[0]||0)+parseFloat(m[1]); continue; }
+    throw new Error('Could not parse term: ' + t);
+  }
+  return coef;
+}
+function fmtNum(c){ return Number.isInteger(c)? String(c) : String(Math.round(c*10000)/10000); }
+function formatPoly(coef){
+  const powers = Object.keys(coef).map(Number).filter(pw=>coef[pw]!==0).sort((a,b)=>b-a);
+  if(!powers.length) return '0';
+  let out='';
+  for(const pw of powers){
+    const c=coef[pw]; const a=Math.abs(c); let term;
+    if(pw===0) term=fmtNum(a);
+    else if(pw===1) term=(a===1?'x':fmtNum(a)+'x');
+    else term=(a===1?'x^'+pw:fmtNum(a)+'x^'+pw);
+    if(!out) out=(c<0?'-':'')+term; else out+=(c<0?' - ':' + ')+term;
+  }
+  return out;
+}
+function differentiate(coef){ const d={}; for(const pw in coef){ const pi=+pw; if(pi>0) d[pi-1]=(d[pi-1]||0)+coef[pw]*pi; } return d; }
+function integrate(coef){ const d={}; for(const pw in coef){ const pi=+pw; d[pi+1]=(d[pi+1]||0)+coef[pw]/(pi+1); } return d; }
+function evalPoly(coef,x){ let s=0; for(const pw in coef) s+=coef[pw]*Math.pow(x,+pw); return s; }
+function divideByRoot(coef,a){
+  const maxP = Math.max(...Object.keys(coef).map(Number));
+  const c=[]; for(let i=0;i<=maxP;i++) c[i]=coef[i]||0;
+  const q=[]; let carry=0;
+  for(let i=maxP;i>=0;i--){ const v=c[i]+carry; if(i>0){ q[i-1]=v; carry=v*a; } else { if(Math.abs(v)>1e-9) return null; } }
+  const out={}; q.forEach((v,i)=>{ if(v) out[i]=v; }); return out;
+}
+
+function runLim(){
+  const out=document.getElementById('out');
+  try{
+    let expr=document.getElementById('fx').value.trim();
+    const a=parseFloat(document.getElementById('fa').value);
+    if(isNaN(a)) throw new Error('Enter the point x approaches, for example 2.');
+    if(expr.replace(/\s+/g,'').toLowerCase()==='sin(x)/x' && a===0){
+      out.innerHTML='<p><strong>Limit = 1</strong></p><p>Classic result: sin(x)/x → 1 as x → 0 (squeeze theorem).</p>'; return; }
+    let numStr=expr, denStr=null;
+    const slash=expr.indexOf('/');
+    if(slash>=0){ numStr=expr.slice(0,slash).replace(/^\(|\)$/g,''); denStr=expr.slice(slash+1).replace(/^\(|\)$/g,''); }
+    let num=parsePoly(numStr), den=denStr?parsePoly(denStr):{0:1};
+    const nv=evalPoly(num,a), dv=evalPoly(den,a);
+    if(Math.abs(dv)>1e-12){ out.innerHTML='<p><strong>Limit = '+fmtNum(nv/dv)+'</strong></p><p>Direct substitution works: f('+a+') = '+fmtNum(nv/dv)+'.</p>'; return; }
+    if(Math.abs(nv)>1e-12){ out.innerHTML='<p><strong>Limit does not exist</strong> (function blows up at x = '+a+').</p><p>Denominator is 0 but numerator is '+fmtNum(nv)+'.</p>'; return; }
+    let steps='Substitution gives 0/0, so cancel common (x − '+a+') factors:';
+    let guard=0;
+    while(guard++<10){ const nq=divideByRoot(num,a), dq=divideByRoot(den,a); if(!nq||!dq) break; num=nq; den=dq; steps+='<br>cancelled one (x − '+a+') factor → ('+formatPoly(num)+')/('+formatPoly(den)+')'; }
+    const dv2=evalPoly(den,a);
+    if(Math.abs(dv2)>1e-12){ const v=evalPoly(num,a)/dv2; out.innerHTML='<p><strong>Limit = '+fmtNum(v)+'</strong></p><p>'+steps+'<br>Now substitute x = '+a+': '+fmtNum(v)+'.</p>'; }
+    else out.innerHTML='<p><strong>Limit does not exist</strong> after cancelling; the simplified function still blows up at x = '+a+'.</p><p>'+steps+'</p>';
+  }catch(e){ out.innerHTML='<p>'+e.message+'</p>'; }
+}
+runLim();
+</script>
+<p>More practice: <a href="../../ap-calculus-ab/index.html">AP Calculus AB topics</a> ·
+<a href="../limit-explorer/index.html">Limit Explorer</a> ·
+<a href="../derivative-calculator/index.html">Derivative Calculator</a></p>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../privacy/index.html">Privacy Policy</a> · <a href="../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>

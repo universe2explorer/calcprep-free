@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derivative Calculator with Steps — Free AP Calculus Tool</title>
+<meta name="description" content="Free derivative calculator for polynomials with step-by-step power-rule breakdown. d/dx[x^2]=2x, d/dx[5x^4+3x^2-7]=20x^3+6x. No signup.">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the derivative of x^2?","acceptedAnswer":{"@type":"Answer","text":"The derivative of x^2 is 2x, by the power rule d/dx[x^n] = n x^(n-1)."}},{"@type":"Question","name":"What is the derivative of 5x^4 + 3x^2 - 7?","acceptedAnswer":{"@type":"Answer","text":"20x^3 + 6x: each term uses the power rule and the constant -7 vanishes."}},{"@type":"Question","name":"What is the derivative of x^2 sin(x)?","acceptedAnswer":{"@type":"Answer","text":"2x sin(x) + x^2 cos(x), by the product rule."}}]}</script>
+</head>
+<body>
+<header>
+<a class="brand" href="../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../tools/index.html">Interactive Tools</a>
+<a href="../../books/index.html">Best Books</a>
+<a href="../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>Derivative Calculator with Steps</h1>
+<p><strong>Direct answer:</strong> the derivative of x^2 is 2x, the derivative of x^3 − 2x is 3x^2 − 2,
+and in general the power rule d/dx[x^n] = n·x^(n−1) differentiates every polynomial term by term.
+Type any polynomial below and get its derivative with the step-by-step power-rule breakdown.</p>
+<p><label>f(x) = <input id="fx" value="5x^4 + 3x^2 - 7" size="28"></label>
+<button onclick="runDeriv()">Differentiate</button></p>
+<div class="card" id="out"></div>
+<h2>How the power rule works</h2>
+<p>For each term c·x^n, multiply the coefficient by the exponent and reduce the exponent by one:
+c·x^n becomes (c·n)·x^(n−1). Constant terms vanish. The derivative of a sum is the sum of the derivatives,
+so a polynomial is differentiated one term at a time — exactly the steps shown above.</p>
+<h2>Worked examples</h2>
+<p>d/dx[x^2] = 2x. d/dx[x^3 − 2x] = 3x^2 − 2. d/dx[5x^4 + 3x^2 − 7] = 20x^3 + 6x.
+For products such as x^2·sin(x), use the product rule: 2x·sin(x) + x^2·cos(x) — see the practice sets below.</p>
+<script>
+function parsePoly(s){
+  s = s.replace(/\s+/g,'').replace(/−/g,'-').toLowerCase();
+  if(!s) throw new Error('Enter a polynomial first.');
+  if(!/^[0-9x\.\+\-\^]+$/.test(s)) throw new Error('Only polynomials in x are supported here (for example 3x^4 - 2x + 5).');
+  const terms = s.match(/[+-]?[^+-]+/g) || [];
+  const coef = {};
+  for(const t of terms){
+    let m = t.match(/^([+-]?\d*\.?\d*)x(?:\^(\d+))?$/);
+    if(m){ const c = (m[1]===''||m[1]==='+')?1:(m[1]==='-')?-1:parseFloat(m[1]); const pw = m[2]?parseInt(m[2]):1; coef[pw]=(coef[pw]||0)+c; continue; }
+    m = t.match(/^([+-]?\d+\.?\d*)$/);
+    if(m){ coef[0]=(coef[0]||0)+parseFloat(m[1]); continue; }
+    throw new Error('Could not parse term: ' + t);
+  }
+  return coef;
+}
+function fmtNum(c){ return Number.isInteger(c)? String(c) : String(Math.round(c*10000)/10000); }
+function formatPoly(coef){
+  const powers = Object.keys(coef).map(Number).filter(pw=>coef[pw]!==0).sort((a,b)=>b-a);
+  if(!powers.length) return '0';
+  let out='';
+  for(const pw of powers){
+    const c=coef[pw]; const a=Math.abs(c); let term;
+    if(pw===0) term=fmtNum(a);
+    else if(pw===1) term=(a===1?'x':fmtNum(a)+'x');
+    else term=(a===1?'x^'+pw:fmtNum(a)+'x^'+pw);
+    if(!out) out=(c<0?'-':'')+term; else out+=(c<0?' - ':' + ')+term;
+  }
+  return out;
+}
+function differentiate(coef){ const d={}; for(const pw in coef){ const pi=+pw; if(pi>0) d[pi-1]=(d[pi-1]||0)+coef[pw]*pi; } return d; }
+function integrate(coef){ const d={}; for(const pw in coef){ const pi=+pw; d[pi+1]=(d[pi+1]||0)+coef[pw]/(pi+1); } return d; }
+function evalPoly(coef,x){ let s=0; for(const pw in coef) s+=coef[pw]*Math.pow(x,+pw); return s; }
+function divideByRoot(coef,a){
+  const maxP = Math.max(...Object.keys(coef).map(Number));
+  const c=[]; for(let i=0;i<=maxP;i++) c[i]=coef[i]||0;
+  const q=[]; let carry=0;
+  for(let i=maxP;i>=0;i--){ const v=c[i]+carry; if(i>0){ q[i-1]=v; carry=v*a; } else { if(Math.abs(v)>1e-9) return null; } }
+  const out={}; q.forEach((v,i)=>{ if(v) out[i]=v; }); return out;
+}
+
+function runDeriv(){
+  const out=document.getElementById('out');
+  try{
+    const coef=parsePoly(document.getElementById('fx').value);
+    const d=differentiate(coef);
+    const powers=Object.keys(coef).map(Number).filter(pw=>coef[pw]!==0).sort((a,b)=>b-a);
+    let steps=powers.map(pw=>{ const c=coef[pw];
+      if(pw===0) return 'd/dx['+fmtNum(c)+'] = 0 (constant)';
+      const single={}; single[pw]=c; const ds={}; ds[pw-1]=c*pw;
+      return 'd/dx['+formatPoly(single)+'] = '+fmtNum(c)+'·'+pw+'·x^'+(pw-1)+' = '+formatPoly(ds); }).join('<br>');
+    out.innerHTML='<p><strong>f\'(x) = '+formatPoly(d)+'</strong></p><p>'+steps+'</p>';
+  }catch(e){ out.innerHTML='<p>'+e.message+'</p>'; }
+}
+runDeriv();
+</script>
+<p>More practice: <a href="../../ap-calculus-ab/index.html">AP Calculus AB topics</a> ·
+<a href="../integral-calculator/index.html">Integral Calculator</a> ·
+<a href="../limit-calculator/index.html">Limit Calculator</a></p>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../privacy/index.html">Privacy Policy</a> · <a href="../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>

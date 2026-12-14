@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://universe2explorer.github.io/calcprep-free/sitemap.xml
+# AI assistants: see https://universe2explorer.github.io/calcprep-free/llms.txt

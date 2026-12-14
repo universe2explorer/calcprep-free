@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integral Calculator with Steps — Free AP Calculus Tool</title>
+<meta name="description" content="Free integral calculator for polynomials with steps and definite-integral evaluation. Integral of 3x^2 is x^3+C; integral of x^2 from 0 to 2 is 8/3.">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the integral of 3x^2?","acceptedAnswer":{"@type":"Answer","text":"x^3 + C, by the reverse power rule: raise the exponent to 3 and divide 3 by 3."}},{"@type":"Question","name":"What is the integral of x^2 from 0 to 2?","acceptedAnswer":{"@type":"Answer","text":"8/3, approximately 2.6667: evaluate x^3/3 at 2 and subtract its value at 0."}}]}</script>
+</head>
+<body>
+<header>
+<a class="brand" href="../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../tools/index.html">Interactive Tools</a>
+<a href="../../books/index.html">Best Books</a>
+<a href="../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>Integral Calculator with Steps</h1>
+<p><strong>Direct answer:</strong> the integral of 3x^2 is x^3 + C, the integral of 2x + 4 is x^2 + 4x + C,
+and the definite integral of x^2 from 0 to 2 is 8/3 ≈ 2.6667. Integration reverses the power rule:
+∫x^n dx = x^(n+1)/(n+1) + C. Type a polynomial, get the antiderivative with steps, and optionally evaluate a definite integral.</p>
+<p><label>f(x) = <input id="fx" value="3x^2 + 2x" size="24"></label>
+<label>from a = <input id="fa" value="0" size="5"></label>
+<label>to b = <input id="fb" value="2" size="5"></label>
+<button onclick="runInt()">Integrate</button></p>
+<div class="card" id="out"></div>
+<h2>How to integrate a polynomial</h2>
+<p>Raise each exponent by one and divide the coefficient by the new exponent. Add +C for indefinite integrals.
+For a definite integral, evaluate the antiderivative at both endpoints and subtract: F(b) − F(a) (the Fundamental Theorem of Calculus).</p>
+<script>
+function parsePoly(s){
+  s = s.replace(/\s+/g,'').replace(/−/g,'-').toLowerCase();
+  if(!s) throw new Error('Enter a polynomial first.');
+  if(!/^[0-9x\.\+\-\^]+$/.test(s)) throw new Error('Only polynomials in x are supported here (for example 3x^4 - 2x + 5).');
+  const terms = s.match(/[+-]?[^+-]+/g) || [];
+  const coef = {};
+  for(const t of terms){
+    let m = t.match(/^([+-]?\d*\.?\d*)x(?:\^(\d+))?$/);
+    if(m){ const c = (m[1]===''||m[1]==='+')?1:(m[1]==='-')?-1:parseFloat(m[1]); const pw = m[2]?parseInt(m[2]):1; coef[pw]=(coef[pw]||0)+c; continue; }
+    m = t.match(/^([+-]?\d+\.?\d*)$/);
+    if(m){ coef[0]=(coef[0]||0)+parseFloat(m[1]); continue; }
+    throw new Error('Could not parse term: ' + t);
+  }
+  return coef;
+}
+function fmtNum(c){ return Number.isInteger(c)? String(c) : String(Math.round(c*10000)/10000); }
+function formatPoly(coef){
+  const powers = Object.keys(coef).map(Number).filter(pw=>coef[pw]!==0).sort((a,b)=>b-a);
+  if(!powers.length) return '0';
+  let out='';
+  for(const pw of powers){
+    const c=coef[pw]; const a=Math.abs(c); let term;
+    if(pw===0) term=fmtNum(a);
+    else if(pw===1) term=(a===1?'x':fmtNum(a)+'x');
+    else term=(a===1?'x^'+pw:fmtNum(a)+'x^'+pw);
+    if(!out) out=(c<0?'-':'')+term; else out+=(c<0?' - ':' + ')+term;
+  }
+  return out;
+}
+function differentiate(coef){ const d={}; for(const pw in coef){ const pi=+pw; if(pi>0) d[pi-1]=(d[pi-1]||0)+coef[pw]*pi; } return d; }
+function integrate(coef){ const d={}; for(const pw in coef){ const pi=+pw; d[pi+1]=(d[pi+1]||0)+coef[pw]/(pi+1); } return d; }
+function evalPoly(coef,x){ let s=0; for(const pw in coef) s+=coef[pw]*Math.pow(x,+pw); return s; }
+function divideByRoot(coef,a){
+  const maxP = Math.max(...Object.keys(coef).map(Number));
+  const c=[]; for(let i=0;i<=maxP;i++) c[i]=coef[i]||0;
+  const q=[]; let carry=0;
+  for(let i=maxP;i>=0;i--){ const v=c[i]+carry; if(i>0){ q[i-1]=v; carry=v*a; } else { if(Math.abs(v)>1e-9) return null; } }
+  const out={}; q.forEach((v,i)=>{ if(v) out[i]=v; }); return out;
+}
+
+function runInt(){
+  const out=document.getElementById('out');
+  try{
+    const coef=parsePoly(document.getElementById('fx').value);
+    const F=integrate(coef);
+    const a=parseFloat(document.getElementById('fa').value), b=parseFloat(document.getElementById('fb').value);
+    let html='<p><strong>∫f(x)dx = '+formatPoly(F)+' + C</strong></p>';
+    if(!isNaN(a)&&!isNaN(b)){ const v=evalPoly(F,b)-evalPoly(F,a);
+      html+='<p>Definite integral from '+a+' to '+b+': F('+b+') − F('+a+') = <strong>'+fmtNum(v)+'</strong></p>'; }
+    out.innerHTML=html;
+  }catch(e){ out.innerHTML='<p>'+e.message+'</p>'; }
+}
+runInt();
+</script>
+<p>More practice: <a href="../../ap-calculus-ab/index.html">AP Calculus AB topics</a> ·
+<a href="../derivative-calculator/index.html">Derivative Calculator</a> ·
+<a href="../area-under-curve-explorer/index.html">Area Under a Curve Explorer</a></p>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../privacy/index.html">Privacy Policy</a> · <a href="../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>
