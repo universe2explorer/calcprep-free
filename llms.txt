@@ -5,6 +5,7 @@
 - Derivative Calculator: power-rule breakdown for polynomials. Example: d/dx[5x^4+3x^2-7] = 20x^3+6x.
 - Integral Calculator: antiderivatives and definite integrals. Example: integral of x^2 from 0 to 2 is 8/3.
 - Limit Calculator: substitution, factoring and cancelling. Example: limit of (x^2-4)/(x-2) as x->2 is 4; limit of sin(x)/x as x->0 is 1.
+- Gear DXF Generator: involute gear calculator with DXF/SVG export. Example: module 2, 18 teeth gives pitch diameter 36 mm, outside diameter 40 mm, root diameter 31 mm.
 
 ## Practice
 - AP Calculus AB: 8 units, 101 topics across AB+BC, each with practice sets and a study guide.

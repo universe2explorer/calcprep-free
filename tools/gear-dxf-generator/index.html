@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gear DXF Generator — Involute Gear Calculator with DXF & SVG Export</title>
+<meta name="description" content="Free involute gear generator: enter module, teeth and bore to compute pitch, base, addendum and dedendum diameters, preview the true involute profile, and download DXF and SVG. Example: module 2, 18 teeth gives pitch diameter 36 mm and outside diameter 40 mm. No signup.">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the pitch diameter of a module 2 gear with 18 teeth?","acceptedAnswer":{"@type":"Answer","text":"36 mm. Pitch diameter = module × number of teeth = 2 × 18 = 36 mm, so the pitch radius is 18 mm."}},{"@type":"Question","name":"What is the outside (addendum) diameter of a module 2, 18-tooth gear?","acceptedAnswer":{"@type":"Answer","text":"40 mm. For a standard full-depth tooth the addendum equals one module, so outside diameter = pitch diameter + 2 × module = 36 + 4 = 40 mm."}},{"@type":"Question","name":"How is an involute gear tooth profile computed?","acceptedAnswer":{"@type":"Answer","text":"Each flank is an involute of the base circle: with base radius rb = rp·cos(20°), the half tooth angle at radius r is pi/(2z) + inv(20°) − inv(acos(rb/r)), where inv(a) = tan(a) − a. This page evaluates that formula point by point and exports the outline as DXF."}}]}</script>
+</head>
+<body>
+<header>
+<a class="brand" href="../../index.html">CalcPrep Free</a>
+<nav>
+<a href="../../ap-calculus-ab/index.html">AP Calculus AB</a>
+<a href="../../ap-calculus-bc/index.html">AP Calculus BC</a>
+<a href="../../tools/index.html">Interactive Tools</a>
+<a href="../../books/index.html">Best Books</a>
+<a href="../../graphing-calculator/index.html">Graphing Calculator Guide</a>
+<a href="../../about/index.html">About</a>
+</nav>
+</header>
+<main>
+<h1>Gear DXF Generator — Involute Gear Calculator</h1>
+<p><strong>Direct answer:</strong> a module 2 gear with 18 teeth has pitch diameter
+2 × 18 = <strong>36 mm</strong>, outside diameter 36 + 2 × 2 = <strong>40 mm</strong>,
+root diameter 36 − 2.5 × 2 = <strong>31 mm</strong>, and circular pitch π × 2 ≈ <strong>6.283 mm</strong>.
+Enter your own module, tooth count and bore below: the page computes every standard
+diameter, draws the true involute tooth profile, and exports it as a DXF file you can
+open in CAD, plus an SVG preview. Everything runs in your browser — no signup.</p>
+
+<p>
+<label>Module m (mm) <input id="mod" type="number" value="2" min="0.3" max="20" step="0.1" size="6"></label>
+<label>Teeth z <input id="teeth" type="number" value="18" min="6" max="200" step="1" size="5"></label>
+<label>Bore d (mm) <input id="bore" type="number" value="8" min="0" max="100" step="0.5" size="6"></label>
+<label>Pressure angle
+<select id="pa"><option value="20" selected>20°</option><option value="14.5">14.5°</option><option value="25">25°</option></select></label>
+<button onclick="runGear()">Generate</button>
+</p>
+<div class="card" id="out"></div>
+<div class="card">
+<svg id="preview" width="360" height="360" viewBox="0 0 360 360" role="img" aria-label="Gear profile preview"></svg>
+<p>
+<button onclick="downloadDXF()">Download DXF</button>
+<button onclick="downloadSVG()">Download SVG</button>
+</p>
+</div>
+
+<h2>The formulas (standard full-depth teeth, no profile shift)</h2>
+<p>Pitch diameter <em>d = m·z</em>. Addendum = <em>m</em>, so outside diameter
+<em>d<sub>a</sub> = m(z + 2)</em>. Dedendum = 1.25<em>m</em>, so root diameter
+<em>d<sub>f</sub> = m(z − 2.5)</em>. Base diameter <em>d<sub>b</sub> = d·cos α</em> for
+pressure angle α. Circular pitch <em>p = π·m</em>; tooth thickness on the pitch circle
+is <em>p/2</em>. Whole tooth depth = 2.25<em>m</em>.</p>
+<p>Each tooth flank is an involute of the base circle. Writing
+inv(<em>a</em>) = tan(<em>a</em>) − <em>a</em>, the half tooth angle at radius <em>r</em> is
+θ(<em>r</em>) = π/(2<em>z</em>) + inv(α) − inv(acos(<em>r<sub>b</sub></em>/<em>r</em>)).
+The generator evaluates θ(<em>r</em>) from the root to the tip of every tooth, mirrors
+it for the other flank, and joins teeth with root and tip arcs.</p>
+
+<h2>Worked example: module 2, 18 teeth, 20°</h2>
+<p>Pitch radius 18 mm; addendum radius 20 mm; dedendum radius 15.5 mm;
+base radius 18·cos 20° ≈ 16.914 mm. Because the dedendum radius (15.5) is inside the
+base circle (16.914), the involute starts at the base circle and a short radial segment
+connects it to the root — exactly what the preview shows. Gears with fewer than
+17 teeth at 20° normally need profile shift to avoid undercut; this teaching generator
+does not apply profile shift, so treat low tooth counts as geometry demos.</p>
+
+<h2>Using the DXF</h2>
+<p>The DXF contains three layers: <code>GEAR_OUTLINE</code> (closed polyline, mm),
+<code>BORE</code> (centre hole circle), and <code>PITCH_CONSTRUCTION</code> (pitch circle,
+for reference — delete it before cutting). Import it into Fusion 360, FreeCAD, LibreCAD
+or a laser/CNC workflow and scale-check the pitch diameter against the numbers above.</p>
+<p><strong>Scope note:</strong> this is a teaching and prototyping generator. The profile
+is a true involute for standard full-depth teeth, but it includes no backlash allowance,
+no profile shift, no tip relief and no manufacturing tolerances. For load-bearing or
+production gears, have the geometry reviewed by a mechanical engineer before cutting metal.</p>
+
+<script>
+let GEAR = null;
+function inv(a){ return Math.tan(a) - a; }
+function gearPoints(m, z, alphaDeg){
+  const alpha = alphaDeg * Math.PI / 180;
+  const rp = m * z / 2, ra = rp + m, rd = rp - 1.25 * m, rb = rp * Math.cos(alpha);
+  const invA = inv(alpha);
+  function halfAngle(r){
+    const rr = Math.max(r, rb);
+    const a = Math.acos(Math.min(1, rb / rr));
+    return Math.PI / (2 * z) + invA - inv(a);
+  }
+  const pts = [];
+  const flankSteps = 12, arcSteps = 4;
+  const rStart = Math.max(rd, rb);
+  for (let i = 0; i < z; i++){
+    const c = 2 * Math.PI * i / z;               // tooth centre angle
+    // root arc from previous tooth end to this tooth start (right flank foot)
+    const aRootR = c - halfAngle(rStart);
+    const aRootLprev = c - 2 * Math.PI / z + halfAngle(rStart);
+    for (let k = 1; k <= arcSteps; k++){
+      const a = aRootLprev + (aRootR - aRootLprev) * k / arcSteps;
+      pts.push([rd * Math.cos(a), rd * Math.sin(a)]);
+    }
+    if (rd < rb) pts.push([rb * Math.cos(aRootR), rb * Math.sin(aRootR)]);
+    // right flank up
+    for (let k = 1; k <= flankSteps; k++){
+      const r = rStart + (ra - rStart) * k / flankSteps;
+      const a = c - halfAngle(r);
+      pts.push([r * Math.cos(a), r * Math.sin(a)]);
+    }
+    // tip arc
+    const aTipR = c - halfAngle(ra), aTipL = c + halfAngle(ra);
+    for (let k = 1; k <= arcSteps; k++){
+      const a = aTipR + (aTipL - aTipR) * k / arcSteps;
+      pts.push([ra * Math.cos(a), ra * Math.sin(a)]);
+    }
+    // left flank down
+    for (let k = flankSteps - 1; k >= 0; k--){
+      const r = rStart + (ra - rStart) * k / flankSteps;
+      const a = c + halfAngle(r);
+      pts.push([r * Math.cos(a), r * Math.sin(a)]);
+    }
+    if (rd < rb){
+      const aRootL = c + halfAngle(rStart);
+      pts.push([rd * Math.cos(aRootL), rd * Math.sin(aRootL)]);
+    }
+  }
+  return { pts, rp, ra, rd, rb };
+}
+function fmt(x){ return (Math.round(x * 1000) / 1000).toString(); }
+function runGear(){
+  const out = document.getElementById('out');
+  const m = parseFloat(document.getElementById('mod').value);
+  const z = parseInt(document.getElementById('teeth').value, 10);
+  const bore = parseFloat(document.getElementById('bore').value);
+  const pa = parseFloat(document.getElementById('pa').value);
+  if (!(m > 0) || !(z >= 6) || !(bore >= 0)) { out.innerHTML = '<p>Enter module &gt; 0, teeth ≥ 6, bore ≥ 0.</p>'; return; }
+  const g = gearPoints(m, z, pa);
+  if (bore / 2 >= g.rd) { out.innerHTML = '<p>Bore is too large: it would break through the tooth roots (root diameter ' + fmt(2 * g.rd) + ' mm).</p>'; return; }
+  GEAR = { m, z, bore, pa, pts: g.pts, rp: g.rp, ra: g.ra, rd: g.rd, rb: g.rb };
+  const warn = (z < 17 && pa === 20) ? '<p><strong>Note:</strong> fewer than 17 teeth at 20° normally needs profile shift to avoid undercut; this profile has none — teaching demo only.</p>' : '';
+  out.innerHTML =
+    '<p><strong>Module ' + fmt(m) + ' · ' + z + ' teeth · ' + pa + '°</strong></p>' +
+    '<p>Pitch diameter ' + fmt(2 * g.rp) + ' mm · Outside diameter ' + fmt(2 * g.ra) + ' mm · Root diameter ' + fmt(2 * g.rd) + ' mm · Base diameter ' + fmt(2 * g.rb) + ' mm<br>' +
+    'Circular pitch ' + fmt(Math.PI * m) + ' mm · Tooth thickness ' + fmt(Math.PI * m / 2) + ' mm · Whole depth ' + fmt(2.25 * m) + ' mm · Centre distance to an identical gear ' + fmt(2 * g.rp) + ' mm<br>' +
+    'Outline points: ' + g.pts.length + ' · Bore ' + fmt(bore) + ' mm</p>' + warn;
+  drawPreview();
+}
+function svgString(){
+  const g = GEAR; const S = 160 / g.ra, C = 180;
+  const poly = g.pts.map(p => (C + p[0] * S).toFixed(2) + ',' + (C - p[1] * S).toFixed(2)).join(' ');
+  let s = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">';
+  s += '<rect width="360" height="360" fill="white"/>';
+  s += '<polygon points="' + poly + '" fill="none" stroke="#111" stroke-width="1.2"/>';
+  if (g.bore > 0) s += '<circle cx="' + C + '" cy="' + C + '" r="' + (g.bore / 2 * S).toFixed(2) + '" fill="none" stroke="#111"/>';
+  s += '<circle cx="' + C + '" cy="' + C + '" r="' + (g.rp * S).toFixed(2) + '" fill="none" stroke="#999" stroke-dasharray="4 3"/>';
+  s += '<text x="8" y="352" font-size="11" font-family="sans-serif">Gear m=' + g.m + ' z=' + g.z + ' pitch d=' + fmt(2 * g.rp) + ' outside d=' + fmt(2 * g.ra) + ' bore d=' + g.bore + ' (teaching/prototype)</text></svg>';
+  return s;
+}
+function drawPreview(){ document.getElementById('preview').outerHTML = svgString().replace('<svg ', '<svg id="preview" '); }
+function dxfString(){
+  const g = GEAR; const L = [];
+  L.push('0','SECTION','2','ENTITIES');
+  L.push('0','POLYLINE','8','GEAR_OUTLINE','66','1','70','1');
+  for (const p of g.pts) L.push('0','VERTEX','8','GEAR_OUTLINE','10',p[0].toFixed(4),'20',p[1].toFixed(4),'30','0.0');
+  L.push('0','SEQEND');
+  if (g.bore > 0) L.push('0','CIRCLE','8','BORE','10','0.0','20','0.0','30','0.0','40',(g.bore/2).toFixed(4));
+  L.push('0','CIRCLE','8','PITCH_CONSTRUCTION','10','0.0','20','0.0','30','0.0','40',g.rp.toFixed(4));
+  L.push('0','ENDSEC','0','EOF');
+  return L.join('\n') + '\n';
+}
+function save(name, text, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+function downloadDXF(){ if (!GEAR) runGear(); if (GEAR) save('gear_m' + GEAR.m + '_z' + GEAR.z + '.dxf', dxfString(), 'application/dxf'); }
+function downloadSVG(){ if (!GEAR) runGear(); if (GEAR) save('gear_m' + GEAR.m + '_z' + GEAR.z + '.svg', svgString(), 'image/svg+xml'); }
+runGear();
+</script>
+</main>
+<footer>
+<p>Disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This site is a pilot build; affiliate placeholders are not yet active links.</p>
+<p>Free AP Calculus practice. Every answer on the practice pages is computed and verified
+symbolically with SymPy when this site is built — no hand-typed answer keys.
+AP® and Advanced Placement® are trademarks of the College Board, which does not endorse this site.</p>
+<p><a href="../../privacy/index.html">Privacy Policy</a> · <a href="../../about/index.html">About</a></p>
+</footer>
+</body>
+</html>
